@@ -20,7 +20,6 @@
   a{color:var(--accent);text-decoration:none}
   a:hover{text-decoration:underline}
 
-  /* Header */
   header{
     border-bottom:1px solid var(--border);
     background:linear-gradient(180deg,#161b22,#0d1117);
@@ -51,7 +50,6 @@
     .logo{font-size:1.05rem}
   }
 
-  /* Hero */
   .hero{
     max-width:1100px;margin:0 auto;
     padding:4rem 1.5rem 3rem;
@@ -92,7 +90,6 @@
   .btn-secondary{background:transparent;color:var(--text);border-color:var(--border)}
   .btn-secondary:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
 
-  /* Seção genérica */
   section.block{
     max-width:1100px;margin:0 auto;
     padding:2.5rem 1.5rem;
@@ -106,7 +103,6 @@
     color:var(--muted);margin:0 0 2rem;font-size:.95rem;
   }
 
-  /* Seção "O Moo" */
   .moo-section{
     display:grid;
     grid-template-columns:auto 1fr;
@@ -133,7 +129,6 @@
   .moo-text p:first-child{margin-top:0}
   .moo-text strong{color:var(--text)}
 
-  /* Grid de projetos */
   .projects-grid{
     display:grid;
     grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
@@ -201,7 +196,6 @@
     border:1px dashed var(--border);border-radius:10px;
   }
 
-  /* Blog teaser */
   .blog-teaser .section-head{
     display:flex;align-items:baseline;justify-content:space-between;
     flex-wrap:wrap;gap:.5rem;margin-bottom:1.25rem;
@@ -237,7 +231,6 @@
     margin:0;color:var(--muted);font-size:.88rem;
   }
 
-  /* CTA final */
   .final-cta{
     text-align:center;padding:3rem 1.5rem;
     border-top:1px solid var(--border);
@@ -272,12 +265,12 @@
     <nav>
       <a href="index.html" class="active">início</a>
       <a href="blog.html">blog</a>
+      <a href="https://github.com/pixelcatBR" target="_blank" rel="noopener">github</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <!-- Hero -->
   <section class="hero">
     <span class="badge">família de projetos open source</span>
     <h1>Um <span class="highlight">Moo</span>,<br>vários projetos.</h1>
@@ -292,7 +285,6 @@
     </div>
   </section>
 
-  <!-- Seção O Moo -->
   <section class="block" id="moo">
     <h2><span class="num">01</span> · O Moo</h2>
     <p class="subtitle">Uma identidade, não um personagem fixo.</p>
@@ -319,14 +311,12 @@
     </div>
   </section>
 
-  <!-- Seção Projetos (renderizado a partir do JSON) -->
   <section class="block" id="projetos">
     <h2><span class="num">02</span> · A família</h2>
     <p class="subtitle">Cada projeto interpreta o Moo do seu próprio jeito.</p>
     <div class="projects-grid" id="projects-grid"></div>
   </section>
 
-  <!-- Blog teaser -->
   <section class="block blog-teaser">
     <div class="section-head">
       <h2><span class="num">03</span> · Do blog</h2>
@@ -341,7 +331,6 @@
     </div>
   </section>
 
-  <!-- CTA final -->
   <section class="final-cta">
     <h2>Quer acompanhar o desenvolvimento?</h2>
     <p>As notas de cada projeto são publicadas no blog, direto em Markdown.</p>
@@ -352,24 +341,9 @@
 </main>
 
 <footer>
-  <span class="cow">🐄</span> TheMooProject — feito com HTML puro
+  <span class="cow">🐄</span> TheMooProject
 </footer>
 
-<!-- ============================================================
-     PROJETOS EM JSON. Renderizado pela <script> logo abaixo.
-
-     Cada projeto tem:
-       id          — identificador único (usado como âncora)
-       name        — nome exibido
-       moo         — emoji/variação do Mascote para este projeto
-       description — descrição exibida no card
-       status      — "active" | "beta" | "wip" | "archived"
-       tags        — lista de tags
-       links       — lista de { label, url }. Opcional.
-                     Se vazio ou ausente, nenhum link aparece.
-
-     Só renderiza links com url preenchida — nada de link morto.
-     ============================================================ -->
 <script id="projects-data" type="application/json">
 {
   "projects": [
@@ -380,7 +354,9 @@
       "description": "Um frontend amigável para o yt-dlp: feed de vídeos, gerenciamento de downloads e uma interface que não te faz querer usar a linha de comando toda vez.",
       "status": "active",
       "tags": ["frontend", "yt-dlp", "vídeo"],
-      "links": []
+      "links": [
+        { "label": "github", "url": "https://github.com/pixelcatBR" }
+      ]
     },
     {
       "id": "startupcow",
@@ -389,7 +365,9 @@
       "description": "Toda vez que você loga no sistema, uma vaca atravessa a tela da esquerda pra direita, muge no meio e vai embora. Um pequeno momento de alegria no boot.",
       "status": "active",
       "tags": ["desktop", "startup", "diversão"],
-      "links": []
+      "links": [
+        { "label": "github", "url": "https://github.com/pixelcatBR" }
+      ]
     },
     {
       "id": "benchmoo",
@@ -398,7 +376,9 @@
       "description": "Derivado do StartupCow: um benchmark que usa as vacas atravessando a tela como métrica visual de performance. Quanto mais rápido o sistema, mais rápido o rebanho passa.",
       "status": "beta",
       "tags": ["benchmark", "desktop", "derivado"],
-      "links": []
+      "links": [
+        { "label": "github", "url": "https://github.com/pixelcatBR" }
+      ]
     },
     {
       "id": "moopet",
@@ -407,7 +387,9 @@
       "description": "Um bichinho de estimação para o desktop. Ele foge do cursor, se esconde nas janelas e — se você for rápido — dá de pegar e arrastar por aí.",
       "status": "wip",
       "tags": ["desktop", "pet", "diversão"],
-      "links": []
+      "links": [
+        { "label": "github", "url": "https://github.com/pixelcatBR" }
+      ]
     }
   ]
 }
@@ -436,7 +418,7 @@
 
   if (!projects.length){
     grid.innerHTML = `<div class="empty-projects">
-      Nenhum projeto cadastrado ainda. Adicione um no JSON em <code>projects-data</code>.
+      Nenhum projeto cadastrado ainda.
     </div>`;
     return;
   }
@@ -445,7 +427,6 @@
     const status = statusLabel[p.status] || p.status || "";
     const tags = (p.tags || []).map(t => `<span>#${escapeHtml(t)}</span>`).join("");
 
-    // Só renderiza links que tenham url preenchida
     const validLinks = (p.links || []).filter(l => l && l.url && l.url.trim());
     const links = validLinks.map(l =>
       `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)} ↗</a>`
