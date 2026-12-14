@@ -138,7 +138,7 @@
     <nav class="nav">
       <a href="index.html">início</a>
       <a href="blog.html" class="active">blog</a>
-      <a href="https://github.com" target="_blank" rel="noopener">github</a>
+      <a href="https://github.com/pixelcatBR" target="_blank" rel="noopener">github</a>
     </nav>
   </div>
 </header>
@@ -167,25 +167,6 @@
   <span class="cow">🐄</span> TheMooProject — feito com HTML puro + Markdown
 </footer>
 
-<!-- ============================================================
-     POSTS EM JSON. Só um post por enquanto.
-
-     ⚠️ REGRA DE OURO: se o "body" contiver a string "</script>"
-     (por exemplo, num exemplo de código HTML), escreva "<\/script>"
-     no JSON. Senão o parser HTML fecha a tag <script> antes da hora
-     e corta o JSON no meio.
-
-     MODELO PARA COPIAR E COLAR UM POST NOVO:
-
-     {
-       "id": "id-unico-sem-espacos",
-       "title": "Título do post",
-       "date": "2025-04-01",
-       "tags": ["tag1", "tag2"],
-       "excerpt": "Resumo curto que aparece na lista.",
-       "body": "# Título\n\nTexto em **Markdown** aqui..."
-     }
-     ============================================================ -->
 <script id="posts-data" type="application/json">
 {
   "posts": [
@@ -201,9 +182,6 @@
 }
 </script>
 
-<!-- ============================================================
-     RENDERIZADOR DE MARKDOWN — linha por linha.
-     ============================================================ -->
 <script>
 (function(){
   "use strict";
@@ -305,7 +283,6 @@
     return out.join("\n");
   }
 
-  /* ---------- Estado ---------- */
   const listView = document.getElementById("list-view");
   const postView = document.getElementById("post-view");
   const postsEl = document.getElementById("posts");
