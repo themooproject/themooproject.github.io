@@ -187,7 +187,7 @@
     border-radius:999px;padding:1px 7px;
   }
   .project-links{
-    display:flex;gap:.75rem;
+    display:flex;gap:.75rem;flex-wrap:wrap;
     font-family:"SF Mono",Consolas,monospace;font-size:.8rem;
     padding-top:.75rem;border-top:1px solid var(--border);
   }
@@ -236,16 +236,6 @@
   .teaser-card p{
     margin:0;color:var(--muted);font-size:.88rem;
   }
-  .teaser-card .tags{
-    margin-top:.75rem;display:flex;gap:.35rem;flex-wrap:wrap;
-  }
-  .teaser-card .tags span{
-    font-family:"SF Mono",Consolas,monospace;font-size:.68rem;
-    color:var(--accent-2);
-    background:rgba(126,231,135,.08);
-    border:1px solid rgba(126,231,135,.25);
-    border-radius:999px;padding:1px 7px;
-  }
 
   /* CTA final */
   .final-cta{
@@ -282,7 +272,6 @@
     <nav>
       <a href="index.html" class="active">início</a>
       <a href="blog.html">blog</a>
-      <a href="https://github.com" target="_blank" rel="noopener">github</a>
     </nav>
   </div>
 </header>
@@ -344,45 +333,20 @@
       <a href="blog.html" class="see-all">ver todos os posts →</a>
     </div>
     <div class="teaser-grid">
-      <a href="blog.html#arquitetura-themoo" class="teaser-card">
-        <span class="date">2025-03-14</span>
-        <h3>Arquitetura do TheMooProject</h3>
-        <p>Como estruturamos o núcleo em camadas desacopladas e por que isso importa.</p>
-        <div class="tags">
-          <span>#arquitetura</span>
-          <span>#design</span>
-        </div>
-      </a>
-      <a href="blog.html#plugins-e-extensoes" class="teaser-card">
-        <span class="date">2025-02-28</span>
-        <h3>Sistema de plugins sem dor de cabeça</h3>
-        <p>Um manifesto simples, um registry e pronto: assim funcionam os plugins.</p>
-        <div class="tags">
-          <span>#plugins</span>
-          <span>#javascript</span>
-        </div>
-      </a>
-      <a href="blog.html#hello-world" class="teaser-card">
-        <span class="date">2025-01-20</span>
-        <h3>Hello, mundo (e hello, Markdown)</h3>
-        <p>Primeiro post: por que este blog é um único HTML com JSON e Markdown.</p>
-        <div class="tags">
-          <span>#meta</span>
-          <span>#markdown</span>
-        </div>
+      <a href="blog.html#acabei-de-criar-o-blog" class="teaser-card">
+        <span class="date">2025-04-01</span>
+        <h3>Acabei de criar o blog</h3>
+        <p>Primeiro post do blog do TheMooProject: por que ele existe e como funciona.</p>
       </a>
     </div>
   </section>
 
   <!-- CTA final -->
   <section class="final-cta">
-    <h2>Quer conhecer a família toda?</h2>
-    <p>Os projetos estão listados acima, e o blog tem as notas de desenvolvimento.</p>
+    <h2>Quer acompanhar o desenvolvimento?</h2>
+    <p>As notas de cada projeto são publicadas no blog, direto em Markdown.</p>
     <div class="cta-row">
       <a href="blog.html" class="btn btn-primary">📝 Ir para o blog</a>
-      <a href="https://github.com" target="_blank" rel="noopener" class="btn btn-secondary">
-        ⭐ GitHub
-      </a>
     </div>
   </section>
 </main>
@@ -398,14 +362,13 @@
        id          — identificador único (usado como âncora)
        name        — nome exibido
        moo         — emoji/variação do Mascote para este projeto
-       tagline     — frase curta (não aparece no card, é pra SEO/meta)
        description — descrição exibida no card
        status      — "active" | "beta" | "wip" | "archived"
        tags        — lista de tags
-       links       — lista de { label, url } (ex: [{label:"github", url:"..."}])
+       links       — lista de { label, url }. Opcional.
+                     Se vazio ou ausente, nenhum link aparece.
 
-     Para adicionar um projeto: copie um objeto e cole no array.
-     Para remover: apague o objeto. A landing se atualiza sozinha.
+     Só renderiza links com url preenchida — nada de link morto.
      ============================================================ -->
 <script id="projects-data" type="application/json">
 {
@@ -414,49 +377,37 @@
       "id": "mootube",
       "name": "MooTube",
       "moo": "🐮",
-      "tagline": "Um frontend para o yt-dlp com feed e pesquisa.",
       "description": "Um frontend amigável para o yt-dlp: feed de vídeos, gerenciamento de downloads e uma interface que não te faz querer usar a linha de comando toda vez.",
       "status": "active",
       "tags": ["frontend", "yt-dlp", "vídeo"],
-      "links": [
-        { "label": "github", "url": "https://github.com" }
-      ]
+      "links": []
     },
     {
       "id": "startupcow",
       "name": "StartupCow",
       "moo": "🐮",
-      "tagline": "Uma vaca que aparece toda vez que você loga no PC.",
-      "description": "StartupCow é uma brincadeira: toda vez que você loga no sistema, uma vaca atravessa a tela da esquerda pra direita, muge no meio e vai embora. Um pequeno momento de alegria no dia dia.",
+      "description": "Toda vez que você loga no sistema, uma vaca atravessa a tela da esquerda pra direita, muge no meio e vai embora. Um pequeno momento de alegria no boot.",
       "status": "active",
       "tags": ["desktop", "startup", "diversão"],
-      "links": [
-        { "label": "github", "url": "https://github.com" }
-      ]
+      "links": []
     },
     {
       "id": "benchmoo",
       "name": "BenchMoo",
       "moo": "🐮",
-      "tagline": "Um benchmark com vacas, derivado do StartupCow.",
-      "description": "BenchMoo nasceu como um derivado do StartupCow: um benchmark que usa as vacas atravessando a tela como métrica visual de performance. Quanto mais forte o sistema, mais vacas seu pc aguenta.",
+      "description": "Derivado do StartupCow: um benchmark que usa as vacas atravessando a tela como métrica visual de performance. Quanto mais rápido o sistema, mais rápido o rebanho passa.",
       "status": "beta",
       "tags": ["benchmark", "desktop", "derivado"],
-      "links": [
-        { "label": "github", "url": "https://github.com" }
-      ]
+      "links": []
     },
     {
       "id": "moopet",
       "name": "MooPet",
       "moo": "🐮",
-      "tagline": "Um desktop pet fofo que foge do mouse — e dá de pegar.",
-      "description": "MooPet é um bichinho de estimação para o desktop. Ele foge do cursor, se esconde nas janelas e — se você for rápido — dá de pegar e arrastar por aí.",
+      "description": "Um bichinho de estimação para o desktop. Ele foge do cursor, se esconde nas janelas e — se você for rápido — dá de pegar e arrastar por aí.",
       "status": "wip",
       "tags": ["desktop", "pet", "diversão"],
-      "links": [
-        { "label": "github", "url": "https://github.com" }
-      ]
+      "links": []
     }
   ]
 }
@@ -493,7 +444,10 @@
   grid.innerHTML = projects.map(p => {
     const status = statusLabel[p.status] || p.status || "";
     const tags = (p.tags || []).map(t => `<span>#${escapeHtml(t)}</span>`).join("");
-    const links = (p.links || []).map(l =>
+
+    // Só renderiza links que tenham url preenchida
+    const validLinks = (p.links || []).filter(l => l && l.url && l.url.trim());
+    const links = validLinks.map(l =>
       `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)} ↗</a>`
     ).join("");
 
