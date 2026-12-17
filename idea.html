@@ -320,8 +320,6 @@
 (function(){
   "use strict";
 
-  // ⚠️ Troque pelo ID do seu bin no npoint.
-  // Ex.: const NPOINT_URL = "https://api.npoint.io/abc123def456";
   const NPOINT_URL = "https://api.npoint.io/9be7f572e503973fb1db";
 
   const form       = document.getElementById("suggestion-form");
@@ -401,29 +399,56 @@
     statusMsg.className = "status-msg";
   }
 
+  // Converte qualquer formato do bin em uma lista de sugestões.
+  // - array puro: [ {...}, {...} ]
+  // - objeto único: { title, text, ... }  -> vira [ objeto ]
+  // - objeto com chave array: { suggestions: [...] } -> usa a chave
+  function normalize(data){
+    if (Array.isArray(data)) return data;
+    if (data && typeof data === "object"){
+      // objeto de sugestão único?
+      if ("title" in data || "titulo" in data || "text" in data || "texto" in data){
+        return [data];
+      }
+      // objeto com alguma chave array (suggestions, sugestoes, data, items...)
+      const key = Object.keys(data).find(k => Array.isArray(data[k]));
+      if (key) return data[key];
+      // objeto qualquer: mostra como um item
+      return [data];
+    }
+    return [];
+  }
+
+  function renderItem(item){
+    if (item === null || item === undefined){
+      return `<div class="saved-item"><p>(item vazio)</p></div>`;
+    }
+    if (typeof item !== "object"){
+      return `<div class="saved-item"><p>${escapeHtml(String(item))}</p></div>`;
+    }
+    const title  = item.title ?? item.titulo ?? item.name ?? "(sem título)";
+    const text   = item.text ?? item.texto ?? item.description ?? item.body ?? "";
+    const tagsArr = Array.isArray(item.tags) ? item.tags : [];
+    const sentAt = item.sentAt ?? item.date ?? item.createdAt ?? "";
+
+    return `
+      <div class="saved-item">
+        <h3>${escapeHtml(String(title))}</h3>
+        <p>${escapeHtml(String(text))}</p>
+        <div class="meta">
+          ${tagsArr.map(t => "#" + escapeHtml(String(t))).join(" ") || "sem tags"}
+          ${sentAt ? " · " + escapeHtml(String(sentAt)) : ""}
+        </div>
+      </div>
+    `;
+  }
+
   function renderSaved(list){
     if (!list.length){
       savedItems.innerHTML = `<div class="empty">Nenhuma sugestão salva ainda.</div>`;
       return;
     }
-    savedItems.innerHTML = list.slice().reverse().map(item => `
-      <div class="saved-item">
-        <h3>${escapeHtml(item.title || "(sem título)")}</h3>
-        <p>${escapeHtml(item.text || "")}</p>
-        <div class="meta">
-          ${(item.tags || []).map(t => "#" + escapeHtml(t)).join(" ") || "sem tags"}
-          ${item.sentAt ? " · " + escapeHtml(item.sentAt) : ""}
-        </div>
-      </div>
-    `).join("");
-  }
-
-  // O bin pode estar como array puro [ ... ] ou como { suggestions: [ ... ] }.
-  // Esta função normaliza para array de sugestões.
-  function extractSuggestions(data){
-    if (Array.isArray(data)) return data;
-    if (data && Array.isArray(data.suggestions)) return data.suggestions;
-    return [];
+    savedItems.innerHTML = list.slice().reverse().map(renderItem).join("");
   }
 
   async function loadSuggestions(){
@@ -431,11 +456,11 @@
       const res = await fetch(NPOINT_URL, { cache: "no-store" });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
-      renderSaved(extractSuggestions(data));
+      renderSaved(normalize(data));
     } catch (err){
       console.error(err);
       savedItems.innerHTML = `<div class="empty">
-        Não foi possível carregar as sugestões (${escapeHtml(err.message)}).
+        Erro ao carregar: ${escapeHtml(err.message)}
       </div>`;
     }
   }
@@ -475,23 +500,19 @@
     submitBtn.textContent = "Enviando...";
 
     try {
-      // 1) Lê o que já está salvo no bin.
+      // 1) Lê o estado atual do bin.
       const getRes = await fetch(NPOINT_URL, { cache: "no-store" });
       if (!getRes.ok) throw new Error("GET HTTP " + getRes.status);
       const current = await getRes.json();
-      const list = extractSuggestions(current);
 
-      // 2) Adiciona a nova sugestão e regrava o bin inteiro.
+      // 2) Normaliza para lista, adiciona a nova e regrava SEMPRE como array.
+      const list = normalize(current).slice();
       list.push(payload);
-
-      // Mantém o formato original do bin: se era array, regrava array;
-      // se era { suggestions: [...] }, regrava no mesmo campo.
-      const toSave = Array.isArray(current) ? list : { suggestions: list };
 
       const postRes = await fetch(NPOINT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(toSave)
+        body: JSON.stringify(list)
       });
       if (!postRes.ok) throw new Error("POST HTTP " + postRes.status);
 
@@ -502,12 +523,11 @@
       // 3) Recarrega do bin para mostrar o estado real persistido.
       await loadSuggestions();
 
-      showStatus("✅ Sugestão salva no npoint. Obrigado!", "ok");
+      showStatus("✅ Sugestão salva no npoint.", "ok");
     } catch (err){
       console.error(err);
       showStatus(
-        "❌ Não foi possível salvar (" + err.message + "). " +
-        "Verifique o ID do bin no npoint e tente novamente.",
+        "❌ Não foi possível salvar (" + err.message + ").",
         "err"
       );
     } finally {
