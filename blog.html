@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0d1117">
-<meta name="description" content="Notas de desenvolvimento, ideias e experimentos da família TheMooProject.">
+<meta name="description" content="Conheça os projetos da família Moo e acompanhe suas ideias, novidades e experimentos.">
 <title>TheMooProject — Dev Blog</title>
 <style>
   :root {
@@ -255,6 +255,18 @@
     .post-card { padding: 1rem; }
     article h1 { font-size: 1.5rem; }
   }
+
+  .project-intro { margin-bottom: 2rem; }
+  .project-intro h1 { margin: 0 0 .35rem; font-size: 1.65rem; line-height: 1.25; }
+  .project-intro > p { max-width: 760px; margin: .5rem 0 1rem; color: var(--muted); }
+  .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .project-card { display: block; width: 100%; padding: 1rem; border: 1px solid var(--border); border-radius: 9px; background: var(--bg-soft); color: var(--text); text-align: left; cursor: pointer; transition: border-color .15s, background .15s, transform .15s; }
+  .project-card:hover { border-color: var(--accent-2); background: var(--bg-hover); transform: translateY(-1px); }
+  .project-card strong { display: block; margin-bottom: .25rem; color: var(--accent-2); font-size: 1rem; }
+  .project-card span { display: block; color: var(--muted); font-size: .86rem; line-height: 1.5; }
+  .project-section-label { margin: 1.5rem 0 .65rem; color: var(--muted); font: .72rem "SF Mono", Consolas, monospace; letter-spacing: .08em; text-transform: uppercase; }
+  @media (max-width: 560px) { .project-grid { grid-template-columns: 1fr; } .project-intro h1 { font-size: 1.4rem; } }
+
 </style>
 </head>
 <body>
@@ -282,6 +294,19 @@
   </aside>
 
   <main class="content">
+    <section class="project-intro" id="projetos" aria-labelledby="projects-heading">
+      <h1 id="projects-heading">Conheça a família Moo 🐄</h1>
+      <p>O TheMooProject reúne projetos independentes que compartilham uma característica: ideias com personalidade, combinações improváveis e vacas como parte central da identidade. Não é um único aplicativo — é uma família de experiências diferentes.</p>
+      <div class="project-grid">
+        <button class="project-card" type="button" data-post="startupcow"><strong>🐄 StartupCow</strong><span>Um desktop pet de vaca feito em Python — e o ponto de partida de outros experimentos.</span></button>
+        <button class="project-card" type="button" data-post="benchmoo"><strong>📊 BenchMoo</strong><span>Um benchmark que mede o desempenho do dispositivo pela quantidade de vacas e pela fluidez.</span></button>
+        <button class="project-card" type="button" data-post="mooscore"><strong>🏆 MooScore</strong><span>A pontuação do BenchMoo: pico de vacas multiplicado pelo FPS médio.</span></button>
+        <button class="project-card" type="button" data-post="cow-apocalypse"><strong>☄️ Cow Apocalypse</strong><span>Um derivado do StartupCow que leva a temática bovina para um cenário apocalíptico.</span></button>
+        <button class="project-card" type="button" data-post="moopet"><strong>🐮 MooPet</strong><span>Um projeto próprio da família TheMooProject, com identidade Moo.</span></button>
+        <button class="project-card" type="button" data-post="mootube"><strong>📺 MooTube</strong><span>Um projeto auto-hospedado em que manter a própria instância faz parte da proposta.</span></button>
+      </div>
+      <div class="project-section-label">Diário de desenvolvimento</div>
+    </section>
     <section id="list-view" aria-label="Lista de posts">
       <div class="posts" id="posts"></div>
     </section>
@@ -293,72 +318,102 @@
   </main>
 </div>
 
-<footer><span class="cow" aria-hidden="true">🐄</span> TheMooProject — feito com HTML, CSS e JavaScript.</footer>
+<footer><span class="cow" aria-hidden="true">🐄</span> TheMooProject — projetos independentes, vacas e ideias improváveis.</footer>
 
 <script id="posts-data" type="application/json">
 {
   "posts": [
     {
-      "id": "benchmoo",
-      "title": "BenchMoo: e se vacas fossem uma unidade de benchmark?",
+      "id": "startupcow",
+      "title": "StartupCow: a vaca que deu origem a outros experimentos",
       "date": "17/12/2026",
-      "tags": ["benchmoo", "benchmark", "jogos", "desenvolvimento"],
-      "excerpt": "Um benchmark que troca números sem graça por vacas na tela — e ainda transforma desempenho em competição.",
-      "body": "# BenchMoo: desempenho medido em vacas\n\nO **BenchMoo** começou com uma premissa simples: transformar um benchmark em algo menos sério e muito mais divertido. Em vez de apresentar apenas números e gráficos, o programa coloca vacas na tela e mede quantas delas o dispositivo consegue manter funcionando.\n\nA ideia não é fazer um benchmark tradicional parecer corporativo. É justamente o contrário: pegar uma atividade normalmente cheia de números técnicos e dar a ela uma identidade própria.\n\n## Como funciona\n\nO resultado principal combina a quantidade máxima de vacas com a média de FPS. Essa pontuação é chamada de **MooScore**. Assim, o resultado tenta representar tanto a quantidade de elementos que o aparelho consegue processar quanto a fluidez da execução.\n\nO projeto também foi além de um teste individual: conta com duelos locais e salas online para dois jogadores ou equipes, além de perfis, XP, títulos e conquistas.\n\n## Mais do que um número\n\nO BenchMoo tem rankings e conquistas para dar um motivo extra para repetir os testes e comparar resultados. A intenção é que o desempenho vire uma brincadeira competitiva, não uma tabela fria de especificações.\n\nOutra parte importante é a compatibilidade entre plataformas. O projeto vem trabalhando com versões Android e Web, permitindo que dispositivos diferentes participem do mesmo ecossistema de testes e disputas.\n\n## Uma mudança de plataforma\n\nO BenchMoo teve uma origem em Python com PyQt5 e psutil, mas sua versão Web passou a ganhar espaço. A versão web também ajuda a aproximar a experiência de desktop da experiência Android.\n\n> Um benchmark com vacas continua sendo um benchmark. Só é bem menos provável que alguém espere isso.\n\nO BenchMoo é um dos projetos centrais da família Moo: uma ideia absurda na superfície, mas com um sistema real de medição, competição e progressão por trás."
+      "tags": [
+        "startupcow",
+        "origens",
+        "familia-moo"
+      ],
+      "excerpt": "Um desktop pet de vaca feito em Python que acabou servindo de ponto de partida para outros projetos da família.",
+      "body": "# O que é o StartupCow?\n\nO **StartupCow** é um desktop pet de vaca: um pequeno programa em Python que coloca uma vaca como companhia na área de trabalho. A proposta é simples e deliberadamente diferente de um aplicativo convencional — uma vaca no desktop, porque sim.\n\nMas o StartupCow acabou ganhando uma importância maior dentro da família Moo: seu código serviu de base para outros experimentos.\n\n## De um desktop pet a outros projetos\n\nO **BenchMoo** é um dos exemplos mais interessantes dessa origem. Ele aproveitou a ideia de executar várias instâncias da StartupCow e levou isso para outro contexto: um benchmark que mede o desempenho do dispositivo pela quantidade de vacas e pela fluidez da execução.\n\nTambém existe o **Cow Apocalypse**, um derivado que leva a temática bovina para uma direção apocalíptica.\n\n## Um projeto que virou ponto de partida\n\nO StartupCow continua sendo um projeto com identidade própria, mas sua história mostra uma característica da família Moo: uma ideia pequena pode acabar gerando outras ideias, cada uma com seu próprio propósito.\n\nNem todo projeto precisa nascer como uma plataforma enorme. Às vezes, começa com uma vaca no desktop."
+    },
+    {
+      "id": "benchmoo",
+      "title": "BenchMoo: um benchmark que mede desempenho em vacas",
+      "date": "17/12/2026",
+      "tags": [
+        "benchmoo",
+        "benchmark",
+        "jogos",
+        "desenvolvimento"
+      ],
+      "excerpt": "Um benchmark multiplataforma que transforma capacidade de processamento em uma disputa para ver quem consegue manter mais vacas na tela.",
+      "body": "# O que é o BenchMoo?\n\nO **BenchMoo** é um benchmark com uma proposta pouco convencional: em vez de testar o dispositivo com uma interface cheia de gráficos tradicionais, ele coloca vacas na tela e mede quantas conseguem ser executadas com fluidez. A unidade de comparação é tão absurda quanto direta: vacas.\n\nO projeto nasceu a partir da família StartupCow, mas ganhou identidade própria. Hoje, a ideia não é apenas descobrir quantas vacas um aparelho aguenta: também é comparar resultados e transformar o teste em uma competição.\n\n## Como o benchmark funciona\n\nO teste acompanha a quantidade de vacas e a taxa média de quadros por segundo (FPS). Esses valores são usados para calcular o **MooScore**, que reúne o pico de vacas e o FPS médio em um único resultado.\n\nAlém dos testes individuais, o BenchMoo conta com duelos locais e salas online para dois jogadores ou equipes. Também há perfis, XP, títulos, conquistas e rankings.\n\n## Android e Web\n\nO BenchMoo tem versões para Android e Web, com foco em aproximar as experiências e permitir disputas entre plataformas. A versão original para PC foi feita em Python, usando PyQt5 e psutil; o desenvolvimento posterior passou a explorar a versão Web.\n\n## Por que vacas?\n\nPorque benchmark não precisa ser sisudo para medir alguma coisa de verdade. O BenchMoo mistura uma brincadeira visual com uma medição de desempenho real — e ainda dá um motivo para comparar resultados com outras pessoas.\n\n> Mais vacas, mais FPS, mais MooScore."
     },
     {
       "id": "mooscore",
-      "title": "MooScore: transformando desempenho em uma pontuação",
+      "title": "MooScore: a pontuação do BenchMoo",
       "date": "17/12/2026",
-      "tags": ["mooscore", "benchmoo", "benchmark"],
-      "excerpt": "A pontuação que dá nome aos resultados do BenchMoo e ajuda a comparar diferentes testes.",
-      "body": "# O que é o MooScore?\n\nO **MooScore** é o sistema de pontuação associado ao BenchMoo. O nome segue a lógica do projeto: se o benchmark mede o desempenho usando vacas, por que a pontuação teria um nome convencional?\n\nA fórmula usada no projeto combina dois valores: o pico de vacas alcançado e a média de FPS. Em termos simples:\n\n`MooScore = pico de vacas × FPS médio`\n\nIsso produz um número que reúne capacidade de processamento e fluidez em um único resultado.\n\n## Por que ter uma pontuação própria?\n\nPorque o BenchMoo não quer ser apenas uma animação que mostra um monte de vacas. A pontuação permite registrar resultados, montar rankings e comparar testes dentro da própria comunidade do projeto.\n\nO MooScore também ajuda a dar identidade aos resultados: em vez de falar apenas de FPS ou quantidade de elementos, os jogadores podem comparar seus MooScores.\n\n## Parte do ecossistema\n\nO MooScore não precisa ser entendido como um projeto sem relação com o BenchMoo. Ele é uma parte importante da experiência de benchmark e competição que o BenchMoo oferece.\n\nA graça está em pegar uma ideia propositalmente boba e dar a ela regras claras o bastante para funcionar de verdade."
-    },
-    {
-      "id": "startupcow",
-      "title": "StartupCow: uma das raízes da família Moo",
-      "date": "17/12/2026",
-      "tags": ["startupcow", "origens", "familia-moo"],
-      "excerpt": "Um projeto que acabou servindo de base para outros experimentos da família, incluindo o BenchMoo.",
-      "body": "# StartupCow e a origem de outros projetos\n\nO **StartupCow** é uma das raízes da família Moo. Mais do que ser apenas mais um repositório com um nome de vaca, ele acabou se tornando uma base para outros experimentos. O BenchMoo, por exemplo, veio de código da família StartupCow e seguiu seu próprio caminho.\n\nIsso faz parte de uma característica interessante desses projetos: eles não precisam nascer como produtos enormes e definitivos. Um experimento pode gerar outro, que pode ganhar uma identidade diferente e acabar virando um projeto independente.\n\n## Projetos que seguem caminhos próprios\n\nO BenchMoo é um exemplo dessa separação. Mesmo tendo uma origem ligada ao StartupCow, ele desenvolveu sua própria proposta: um benchmark com vacas, pontuação, duelos e rankings.\n\nO StartupCow também possui um derivado com temática de apocalipse das vacas, que segue uma direção própria e mostra como uma mesma base pode acabar dando origem a ideias bem diferentes.\n\n## Uma família, não um único programa\n\nA família Moo não é um aplicativo gigante dividido em módulos. São projetos com personalidades e objetivos próprios, unidos por uma preferência por ideias incomuns e pela vaca como elemento central.\n\nCentralizar esses projetos no TheMooProject é uma forma de deixar essa relação mais clara sem apagar a identidade individual de cada um."
+      "tags": [
+        "mooscore",
+        "benchmoo",
+        "benchmark"
+      ],
+      "excerpt": "Como o BenchMoo transforma quantidade de vacas e fluidez em um resultado que pode entrar nos rankings.",
+      "body": "# O que é o MooScore?\n\nO **MooScore** é a pontuação usada pelo BenchMoo para representar o resultado de um teste. Ele combina duas medidas: o pico de vacas alcançado e a média de FPS.\n\nA fórmula é simples:\n\n`MooScore = pico de vacas × FPS médio`\n\nAssim, o resultado considera tanto quantas vacas o dispositivo conseguiu manter quanto a fluidez com que elas foram exibidas.\n\n## Por que criar uma pontuação própria?\n\nO BenchMoo não quer ser apenas uma animação com muitas vacas. O MooScore dá uma referência para comparar testes, registrar resultados e alimentar os rankings do projeto.\n\nO nome também faz parte da identidade: se o benchmark mede desempenho em vacas, faz sentido que sua pontuação tenha um nome próprio.\n\n## Uma parte do BenchMoo\n\nApesar de ter identidade e nome próprios, o MooScore está diretamente ligado à experiência do BenchMoo. É a forma de transformar os resultados do teste em algo fácil de comparar dentro da comunidade."
     },
     {
       "id": "cow-apocalypse",
-      "title": "Cow Apocalypse: quando a ideia das vacas vai longe demais",
+      "title": "Cow Apocalypse: o lado apocalíptico da família Moo",
       "date": "17/12/2026",
-      "tags": ["startupcow", "cow-apocalypse", "experimentos"],
-      "excerpt": "Um derivado do StartupCow que leva a temática bovina para um cenário apocalíptico.",
-      "body": "# Cow Apocalypse\n\nNem todo projeto precisa seguir uma direção previsível. O **Cow Apocalypse** é um derivado do StartupCow que leva a temática das vacas para uma proposta apocalíptica.\n\nA existência desse derivado representa bem uma das coisas que tornam a família Moo interessante: uma ideia pode ser reaproveitada, modificada e levada para um contexto completamente diferente.\n\n## Um derivado com identidade própria\n\nApesar da ligação com o StartupCow, o Cow Apocalypse não precisa ser tratado como se fosse apenas uma atualização ou uma funcionalidade dele. É um caminho separado dentro desse conjunto de experimentos.\n\nA temática já diz bastante sobre o espírito do projeto: combinar elementos que normalmente não seriam colocados juntos e ver no que isso dá.\n\nEste post registra sua relação com a família Moo sem inventar detalhes de funcionamento ou características que ainda não foram documentadas aqui."
+      "tags": [
+        "startupcow",
+        "cow-apocalypse",
+        "experimentos"
+      ],
+      "excerpt": "Um derivado do StartupCow que mistura a temática das vacas com uma proposta de apocalipse.",
+      "body": "# O que é o Cow Apocalypse?\n\nO **Cow Apocalypse** é um projeto derivado do StartupCow que leva a temática das vacas para um cenário apocalíptico. Ele surgiu como um dos caminhos que a ideia original poderia seguir, mas ganhou uma identidade própria dentro da família.\n\n## Um derivado, não apenas uma atualização\n\nA relação com o StartupCow está na origem: o Cow Apocalypse faz parte dos experimentos que nasceram a partir daquela ideia. Mas ele não precisa ser entendido como uma simples versão ou atualização do desktop pet. É um projeto separado, com uma premissa diferente.\n\n## A cara da família Moo\n\nA família TheMooProject gosta de juntar elementos improváveis e transformar essas combinações em projetos reais. Colocar vacas no centro de uma ideia apocalíptica é um exemplo bem direto dessa filosofia.\n\nEste é o registro da proposta geral do Cow Apocalypse; detalhes específicos de funcionamento ficam para futuras notas de desenvolvimento."
     },
     {
       "id": "moopet",
-      "title": "MooPet: mais um membro da família Moo",
+      "title": "MooPet: um projeto próprio da família TheMooProject",
       "date": "17/12/2026",
-      "tags": ["moopet", "familia-moo"],
-      "excerpt": "Um projeto do TheMooProject que carrega a identidade bovina da família.",
-      "body": "# MooPet\n\nO **MooPet** faz parte da família TheMooProject. Seu lugar dentro desse conjunto vem da identidade Moo: projetos com uma temática bovina própria, em vez de simplesmente usar uma vaca como decoração aleatória.\n\nA família não precisa ter um único formato. Um projeto pode ser um benchmark, outro pode seguir uma proposta completamente diferente e ainda assim compartilhar a mesma identidade.\n\n## Parte da família\n\nO MooPet é mantido como um projeto próprio dentro do TheMooProject. A ideia desta página é registrar sua existência e sua ligação com a família, sem atribuir funcionalidades ou promessas que não estejam documentadas.\n\nConforme o projeto ganhar novidades e decisões forem tomadas, este espaço pode receber notas de desenvolvimento mais específicas."
+      "tags": [
+        "moopet",
+        "familia-moo"
+      ],
+      "excerpt": "Um dos projetos da família Moo, com identidade própria dentro do conjunto de experiências bovinas.",
+      "body": "# O que é o MooPet?\n\nO **MooPet** é um projeto próprio da família TheMooProject. Ele tem seu lugar ao lado de iniciativas como StartupCow e BenchMoo, mas não deve ser tratado como uma simples extensão de nenhum deles.\n\n## Um projeto com identidade própria\n\nA família Moo reúne projetos diferentes, não versões de um único programa. Cada iniciativa pode explorar uma ideia e um formato próprios, desde que mantenha aquela mistura de personalidade, criatividade e temática bovina que caracteriza o TheMooProject.\n\nO MooPet faz parte desse conjunto. Esta apresentação registra sua existência e sua identidade dentro da família sem atribuir funcionalidades específicas que ainda não foram documentadas neste blog. As próximas notas sobre o projeto podem detalhar sua proposta e seu desenvolvimento."
     },
     {
       "id": "mootube",
-      "title": "MooTube: um projeto da família",
+      "title": "MooTube: um projeto pensado para hospedagem própria",
       "date": "17/12/2026",
-      "tags": ["mootube", "familia-moo"],
-      "excerpt": "Registrando o MooTube no blog central da família TheMooProject.",
-      "body": "# MooTube\n\nO **MooTube** é outro nome que faz parte do conjunto de projetos da família Moo. Com a centralização no TheMooProject, a intenção é reunir esses projetos em um lugar comum, sem transformar todos eles em um único produto.\n\n## Um espaço para acompanhar o projeto\n\nPor enquanto, este post funciona como um registro do MooTube dentro da família. Não vou inventar uma descrição de recursos ou do funcionamento do projeto só para preencher uma página: é melhor documentar as coisas conforme elas realmente existem.\n\nQuando houver novidades, decisões ou mudanças relevantes, este post — ou outros posts sobre o MooTube — poderá receber essas informações."
+      "tags": [
+        "mootube",
+        "familia-moo"
+      ],
+      "excerpt": "Um projeto auto-hospedado em que manter o próprio servidor faz parte da ideia, em vez de depender de uma plataforma central.",
+      "body": "# O que é o MooTube?\n\nO **MooTube** é um projeto auto-hospedado da família Moo. Uma característica importante da sua proposta é que o servidor faz parte do próprio funcionamento do projeto: a ideia é que ele possa ser executado em uma instância mantida por quem o utiliza, em vez de depender exclusivamente de um serviço central controlado por outra pessoa.\n\n## Hospedar faz parte da proposta\n\nIsso coloca o MooTube em uma categoria diferente de projetos como BenchMoo. Aqui, a infraestrutura própria não é apenas um detalhe técnico escondido nos bastidores; ela faz parte da ideia do projeto.\n\n## Um projeto da família Moo\n\nO MooTube entra no TheMooProject por sua identidade e por fazer parte desse conjunto de experiências independentes. Esta apresentação fica no nível da proposta geral; recursos e detalhes de funcionamento podem ganhar posts próprios conforme forem documentados."
     },
     {
       "id": "migrando-projetos",
       "title": "Estou migrando meus projetos de vacas para o TheMooProject!",
       "date": "14/12/2026",
-      "tags": ["melhorias", "migracao", "familia-moo"],
-      "excerpt": "A ideia é reunir os projetos que realmente fazem parte da família Moo em uma identidade central.",
-      "body": "Oi! Eu sou o pixelcatBR e recentemente comecei a migrar meus projetos de vacas para o **TheMooProject**.\n\nA ideia é centralizar os projetos que compartilham a identidade da família Moo, em vez de deixar cada um espalhado em um lugar diferente. Isso não significa que tudo o que eu desenvolvo vai virar TheMooProject: o foco aqui é a família de projetos com temática bovina.\n\n## Quais projetos entram?\n\n- StartupCow e seus derivados, como o Cow Apocalypse\n- BenchMoo\n- MooScore\n- MooPet\n- MooTube\n\nCada projeto continua tendo sua própria proposta. O objetivo da organização é reunir a família, não fazer todos parecerem partes do mesmo programa.\n\n## E os outros projetos?\n\nProjetos como o **BunnyHub** não entram nessa migração. Ele pode fazer parte de outras coisas que eu desenvolvo, mas não é um projeto da família Moo nem tem a temática de vacas como elemento central.\n\nEssa separação é importante: o TheMooProject não é um guarda-chuva para absolutamente tudo que eu faço. É a casa dos projetos que compartilham essa identidade.\n\nAos poucos, quero deixar essa organização mais clara tanto nos repositórios quanto no site. 🐄"
+      "tags": [
+        "melhorias",
+        "migracao",
+        "familia-moo"
+      ],
+      "excerpt": "Por que os projetos com identidade bovina estão sendo reunidos em uma mesma casa, sem misturar tudo o que eu desenvolvo.",
+      "body": "Oi! Eu sou o pixelcatBR e comecei a migrar meus projetos de vacas para o **TheMooProject**.\n\nA ideia é reunir os projetos que compartilham a identidade da família Moo: ideias com personalidade própria, combinações improváveis e vacas no centro da proposta.\n\n## O que faz parte da família?\n\n- **StartupCow:** o desktop pet de vaca que acabou servindo de base para outros experimentos.\n- **BenchMoo:** benchmark que mede desempenho usando vacas, com duelos e rankings.\n- **MooScore:** a pontuação que reúne o pico de vacas e o FPS médio no BenchMoo.\n- **Cow Apocalypse:** derivado do StartupCow com temática apocalíptica.\n- **MooPet:** projeto próprio da família Moo.\n- **MooTube:** projeto auto-hospedado da família.\n\nCada um continua tendo sua própria proposta. Centralizar não significa transformar tudo em um único programa.\n\n## E os outros projetos?\n\nNem tudo que eu desenvolvo entra aqui. O **BunnyHub**, por exemplo, não faz parte da família Moo: ele não tem a temática bovina como elemento central. O TheMooProject não é um guarda-chuva para absolutamente tudo, mas a casa de uma linha específica de projetos.\n\nAos poucos, quero deixar essa relação mais clara nos repositórios, no site e neste blog. 🐄"
     },
     {
       "id": "acabei-de-criar-o-blog",
       "title": "Acabei de criar o blog",
       "date": "14/12/2026",
-      "tags": ["meta", "blog"],
+      "tags": [
+        "meta",
+        "blog"
+      ],
       "excerpt": "O primeiro post do blog: um lugar simples para registrar novidades e decisões da família Moo.",
       "body": "# Acabei de criar o blog\n\nEste é o primeiro post do blog do **TheMooProject**. A ideia é simples: ter um lugar para publicar notas de desenvolvimento da família de projetos, sem complicação.\n\n## Como funciona\n\nO blog é feito em um único arquivo HTML. Os posts ficam em um bloco JSON, escritos em Markdown, e são renderizados no navegador por um pequeno código JavaScript.\n\n- Um arquivo `blog.html`\n- Um bloco JSON com os posts\n- Um renderizador simples de Markdown\n- Sem framework, processo de build ou dependências externas\n\n## Por que assim?\n\nPorque um dev blog não precisa de uma infraestrutura enorme. Se um dia houver um motivo real para mudar, dá para mudar. Até lá, a ideia é manter tudo simples, fácil de editar e que funcione até offline.\n\n> Menos ferramenta, mais projetos — e algumas vacas no caminho.\n\n## O que vai aparecer por aqui?\n\nNotas sobre os projetos da família Moo, mudanças, experimentos, decisões de desenvolvimento e outras coisas que valham a pena registrar. Não precisa ser um anúncio formal toda vez que alguma coisa mudar.\n\nEste blog existe justamente para dar espaço a esses projetos e às ideias meio improváveis que fazem eles serem o que são. 🐄"
     }
