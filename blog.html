@@ -3,148 +3,278 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1117">
+<meta name="description" content="Notas de desenvolvimento, ideias e experimentos da família TheMooProject.">
 <title>TheMooProject — Dev Blog</title>
 <style>
-  :root{
-    --bg:#0d1117; --bg-soft:#161b22; --border:#30363d;
-    --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff;
-    --accent-2:#7ee787; --code-bg:#161b22;
+  :root {
+    color-scheme: dark;
+    --bg: #0d1117;
+    --bg-soft: #161b22;
+    --bg-hover: #1c2128;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-2: #7ee787;
+    --code-bg: #111820;
   }
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0}
-  body{background:var(--bg);color:var(--text);
-    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.7}
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button { font: inherit; }
 
-  header{border-bottom:1px solid var(--border);
-    background:linear-gradient(180deg,#161b22,#0d1117);padding:1.5rem 1.5rem 1.25rem}
-  .header-inner{max-width:1100px;margin:0 auto}
-  .logo{display:flex;align-items:center;gap:.6rem;
-    font-family:"SF Mono",Consolas,monospace;font-size:1.25rem;font-weight:700;
-    color:var(--text);text-decoration:none}
-  .logo:hover{text-decoration:none}
-  .logo .cow{font-size:1.6rem}
-  .logo .brand{color:var(--accent-2)}
-  .tagline{color:var(--muted);margin:.4rem 0 0;font-size:.88rem}
-  .nav{margin-top:1rem;display:flex;gap:1.25rem;font-size:.85rem;
-    font-family:"SF Mono",Consolas,monospace}
-  .nav a{color:var(--muted)}
-  .nav a:hover{color:var(--accent);text-decoration:none}
-  .nav a.active{color:var(--accent)}
+  header {
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #161b22, #0d1117);
+    padding: 1.5rem 1.5rem 1.25rem;
+  }
+  .header-inner { max-width: 1100px; margin: 0 auto; }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    color: var(--text);
+    font: 700 1.25rem "SF Mono", Consolas, monospace;
+  }
+  .logo:hover { text-decoration: none; }
+  .logo .cow { font-size: 1.6rem; }
+  .logo .brand { color: var(--accent-2); }
+  .tagline { color: var(--muted); margin: .4rem 0 0; font-size: .88rem; }
+  .nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-top: 1rem;
+    font: .85rem "SF Mono", Consolas, monospace;
+  }
+  .nav a { color: var(--muted); }
+  .nav a:hover, .nav a.active { color: var(--accent); text-decoration: none; }
 
-  .layout{max-width:1100px;margin:0 auto;padding:1.5rem;
-    display:grid;grid-template-columns:260px 1fr;gap:2rem}
-  @media(max-width:820px){
-    .layout{grid-template-columns:1fr;gap:1rem}
-    .sidebar{position:static !important;max-height:none !important}
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .sidebar {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+  }
+  .sidebar h3 {
+    margin: 1rem 0 .5rem;
+    color: var(--muted);
+    font: 700 .72rem "SF Mono", Consolas, monospace;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .sidebar h3:first-child { margin-top: 0; }
+  .tag-list { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .tag-btn {
+    padding: 3px 9px;
+    border: 1px solid rgba(126, 231, 135, .25);
+    border-radius: 999px;
+    background: rgba(126, 231, 135, .08);
+    color: var(--accent-2);
+    cursor: pointer;
+    font: .72rem "SF Mono", Consolas, monospace;
+  }
+  .tag-btn:hover { background: rgba(126, 231, 135, .2); }
+  .tag-btn.active { background: var(--accent-2); color: #0d1117; font-weight: 700; }
+  .post-link {
+    display: block;
+    width: 100%;
+    padding: .5rem .6rem;
+    border: 0;
+    border-left: 2px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    font-size: .88rem;
+  }
+  .post-link:hover, .post-link.active { background: var(--bg-hover); color: var(--accent); }
+  .post-link.active { border-left-color: var(--accent); }
+  .post-link .date {
+    display: block;
+    margin-top: 1px;
+    color: var(--muted);
+    font: .7rem "SF Mono", Consolas, monospace;
   }
 
-  .sidebar{position:sticky;top:1rem;align-self:start;
-    max-height:calc(100vh - 2rem);overflow-y:auto;
-    border:1px solid var(--border);border-radius:10px;
-    background:var(--bg-soft);padding:1rem}
-  .sidebar h3{font-family:"SF Mono",Consolas,monospace;
-    font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;
-    color:var(--muted);margin:1rem 0 .5rem}
-  .sidebar h3:first-child{margin-top:0}
-  .sidebar .tag-list{display:flex;flex-wrap:wrap;gap:.35rem}
-  .sidebar .tag-btn{font-family:"SF Mono",Consolas,monospace;font-size:.72rem;
-    background:rgba(126,231,135,.08);color:var(--accent-2);
-    border:1px solid rgba(126,231,135,.25);border-radius:999px;
-    padding:2px 9px;cursor:pointer;transition:all .12s}
-  .sidebar .tag-btn:hover{background:rgba(126,231,135,.2)}
-  .sidebar .tag-btn.active{background:var(--accent-2);color:#0d1117;font-weight:600}
-  .sidebar .post-link{display:block;padding:.5rem .6rem;border-radius:6px;
-    color:var(--text);font-size:.88rem;cursor:pointer;
-    border-left:2px solid transparent;transition:all .12s}
-  .sidebar .post-link:hover{background:#1c2128;color:var(--accent)}
-  .sidebar .post-link.active{background:#1c2128;border-left-color:var(--accent);color:var(--accent)}
-  .sidebar .post-link .date{display:block;font-family:"SF Mono",Consolas,monospace;
-    font-size:.7rem;color:var(--muted);margin-top:1px}
+  .content { min-width: 0; }
+  .posts { display: flex; flex-direction: column; gap: 1rem; }
+  .post-card {
+    width: 100%;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-soft);
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s, transform .15s, background .15s;
+  }
+  .post-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    background: var(--bg-hover);
+  }
+  .post-card h2 { margin: 0 0 .4rem; color: var(--text); font-size: 1.2rem; }
+  .post-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    color: var(--muted);
+    font: .78rem "SF Mono", Consolas, monospace;
+  }
+  .post-meta .tag {
+    padding: 1px 8px;
+    border: 1px solid rgba(126, 231, 135, .25);
+    border-radius: 999px;
+    background: rgba(126, 231, 135, .08);
+    color: var(--accent-2);
+  }
+  .post-excerpt { margin: .6rem 0 0; color: var(--muted); font-size: .93rem; }
 
-  .content{min-width:0}
-
-  .posts{display:flex;flex-direction:column;gap:1rem}
-  .post-card{border:1px solid var(--border);background:var(--bg-soft);
-    border-radius:10px;padding:1.25rem 1.5rem;cursor:pointer;
-    transition:border-color .15s, transform .15s, background .15s}
-  .post-card:hover{border-color:var(--accent);transform:translateY(-2px);background:#1c2128}
-  .post-card h2{margin:0 0 .4rem;font-size:1.2rem;color:var(--text)}
-  .post-meta{display:flex;flex-wrap:wrap;gap:.6rem;
-    font-family:"SF Mono",Consolas,monospace;font-size:.78rem;color:var(--muted)}
-  .post-meta .tag{color:var(--accent-2);background:rgba(126,231,135,.08);
-    border:1px solid rgba(126,231,135,.25);border-radius:999px;padding:1px 8px}
-  .post-excerpt{margin:.6rem 0 0;color:var(--muted);font-size:.93rem}
-
-  #post-view{display:none}
-  .back{display:inline-flex;align-items:center;gap:.4rem;
-    font-family:"SF Mono",Consolas,monospace;font-size:.85rem;
-    margin-bottom:1.2rem;cursor:pointer;color:var(--accent)}
-  .back:hover{text-decoration:underline}
-  article h1{font-size:1.75rem;margin:0 0 .5rem;line-height:1.25}
-  article .post-meta{margin-bottom:1.5rem}
-  article .content{font-size:1rem}
+  #post-view { display: none; }
+  .back {
+    display: inline-flex;
+    margin-bottom: 1.2rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--accent);
+    cursor: pointer;
+    font: .85rem "SF Mono", Consolas, monospace;
+  }
+  .back:hover { text-decoration: underline; }
+  article h1 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.25; }
+  article > .post-meta { margin-bottom: 1.5rem; }
+  article .content { font-size: 1rem; }
   article .content h1,
   article .content h2,
-  article .content h3{margin:1.6rem 0 .6rem;line-height:1.3;
-    border-bottom:1px solid var(--border);padding-bottom:.3rem}
-  article .content h2{font-size:1.3rem}
-  article .content h3{font-size:1.08rem;border-bottom:none}
-  article .content p{margin:.9rem 0}
-  article .content ul,
-  article .content ol{padding-left:1.4rem;margin:.9rem 0}
-  article .content li{margin:.3rem 0}
-  article .content code{font-family:"SF Mono",Consolas,monospace;
-    background:rgba(110,118,129,.25);padding:.15em .4em;border-radius:4px;font-size:.88em}
-  article .content pre{background:var(--code-bg);border:1px solid var(--border);
-    border-radius:8px;padding:1rem;overflow-x:auto;
-    font-family:"SF Mono",Consolas,monospace;font-size:.85rem;line-height:1.6}
-  article .content pre code{background:transparent;padding:0;border-radius:0}
-  article .content blockquote{border-left:3px solid var(--accent);margin:1rem 0;
-    padding:.3rem 1rem;color:var(--muted);background:rgba(88,166,255,.06);
-    border-radius:0 6px 6px 0}
-  article .content hr{border:none;border-top:1px solid var(--border);margin:1.5rem 0}
-  article .content img{max-width:100%;border-radius:8px}
-  article .content strong{color:#fff}
-  article .content em{color:#c9d1d9}
+  article .content h3 {
+    margin: 1.6rem 0 .6rem;
+    padding-bottom: .3rem;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.3;
+  }
+  article .content h1 { font-size: 1.45rem; }
+  article .content h2 { font-size: 1.3rem; }
+  article .content h3 { border-bottom: 0; font-size: 1.08rem; }
+  article .content p { margin: .9rem 0; }
+  article .content ul, article .content ol { margin: .9rem 0; padding-left: 1.4rem; }
+  article .content li { margin: .3rem 0; }
+  article .content code {
+    padding: .15em .4em;
+    border-radius: 4px;
+    background: rgba(110, 118, 129, .25);
+    font: .88em "SF Mono", Consolas, monospace;
+  }
+  article .content pre {
+    overflow-x: auto;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--code-bg);
+    font: .85rem/1.6 "SF Mono", Consolas, monospace;
+  }
+  article .content pre code { padding: 0; background: transparent; }
+  article .content blockquote {
+    margin: 1rem 0;
+    padding: .3rem 1rem;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 6px 6px 0;
+    background: rgba(88, 166, 255, .06);
+    color: var(--muted);
+  }
+  article .content hr { margin: 1.5rem 0; border: 0; border-top: 1px solid var(--border); }
+  article .content img { max-width: 100%; border-radius: 8px; }
+  article .content strong { color: #fff; }
+  article .content em { color: #c9d1d9; }
 
-  .post-nav{display:flex;justify-content:space-between;gap:1rem;
-    margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
-  .post-nav a{flex:1;padding:.75rem 1rem;border:1px solid var(--border);
-    border-radius:8px;background:var(--bg-soft);cursor:pointer;
-    font-size:.85rem;transition:all .12s;max-width:48%}
-  .post-nav a:hover{border-color:var(--accent);background:#1c2128}
-  .post-nav a.next{text-align:right;margin-left:auto}
-  .post-nav .label{display:block;color:var(--muted);
-    font-family:"SF Mono",Consolas,monospace;font-size:.7rem;margin-bottom:2px}
-  .post-nav .title{color:var(--accent);font-weight:500}
+  .post-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  .post-nav button {
+    flex: 1;
+    max-width: 48%;
+    padding: .75rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-soft);
+    text-align: left;
+    cursor: pointer;
+  }
+  .post-nav button.next { margin-left: auto; text-align: right; }
+  .post-nav button:hover { border-color: var(--accent); background: var(--bg-hover); }
+  .post-nav .label { display: block; color: var(--muted); font: .7rem "SF Mono", Consolas, monospace; }
+  .post-nav .title { color: var(--accent); font-weight: 500; }
 
-  footer{border-top:1px solid var(--border);text-align:center;
-    padding:2rem 1rem;color:var(--muted);
-    font-family:"SF Mono",Consolas,monospace;font-size:.8rem}
-  footer .cow{font-size:1.1rem}
+  .empty { color: var(--muted); }
+  footer {
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    text-align: center;
+    font: .8rem "SF Mono", Consolas, monospace;
+  }
+  footer .cow { font-size: 1.1rem; }
+
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: 1fr; gap: 1rem; }
+    .sidebar { position: static; max-height: none; }
+  }
+  @media (max-width: 480px) {
+    header { padding-right: 1rem; padding-left: 1rem; }
+    .layout { padding: 1rem; }
+    .post-card { padding: 1rem; }
+    article h1 { font-size: 1.5rem; }
+  }
 </style>
 </head>
 <body>
-
 <header>
   <div class="header-inner">
     <a href="index.html" class="logo">
-      <span class="cow">🐄</span>
+      <span class="cow" aria-hidden="true">🐄</span>
       <span>The<span class="brand">Moo</span>Project</span>
     </a>
     <p class="tagline">Notas de desenvolvimento da família TheMooProject.</p>
-    <nav class="nav">
+    <nav class="nav" aria-label="Navegação principal">
       <a href="index.html">início</a>
-      <a href="blog.html" class="active">blog</a>
-      <a href="https://github.com/pixelcatBR" target="_blank" rel="noopener">github</a>
+      <a href="blog.html" class="active" aria-current="page">blog</a>
+      <a href="https://github.com/pixelcatBR" target="_blank" rel="noopener noreferrer">github</a>
     </nav>
   </div>
 </header>
 
 <div class="layout">
-  <aside class="sidebar">
+  <aside class="sidebar" aria-label="Navegação do blog">
     <h3>Tags</h3>
     <div class="tag-list" id="tag-list"></div>
     <h3>Todos os posts</h3>
@@ -152,272 +282,336 @@
   </aside>
 
   <main class="content">
-    <section id="list-view">
+    <section id="list-view" aria-label="Lista de posts">
       <div class="posts" id="posts"></div>
     </section>
-    <section id="post-view">
-      <div class="back" onclick="showList()">← todos os posts</div>
+    <section id="post-view" aria-label="Post">
+      <button class="back" type="button" onclick="showList()">← todos os posts</button>
       <article id="article"></article>
-      <nav class="post-nav" id="post-nav"></nav>
+      <nav class="post-nav" id="post-nav" aria-label="Navegação entre posts"></nav>
     </section>
   </main>
 </div>
 
-<footer>
-  <span class="cow">🐄</span> TheMooProject — feito com HTML puro + Markdown
-</footer>
+<footer><span class="cow" aria-hidden="true">🐄</span> TheMooProject — feito com HTML, CSS e JavaScript.</footer>
 
 <script id="posts-data" type="application/json">
 {
   "posts": [
     {
+      "id": "benchmoo",
+      "title": "BenchMoo: e se vacas fossem uma unidade de benchmark?",
+      "date": "17/12/2026",
+      "tags": ["benchmoo", "benchmark", "jogos", "desenvolvimento"],
+      "excerpt": "Um benchmark que troca números sem graça por vacas na tela — e ainda transforma desempenho em competição.",
+      "body": "# BenchMoo: desempenho medido em vacas\n\nO **BenchMoo** começou com uma premissa simples: transformar um benchmark em algo menos sério e muito mais divertido. Em vez de apresentar apenas números e gráficos, o programa coloca vacas na tela e mede quantas delas o dispositivo consegue manter funcionando.\n\nA ideia não é fazer um benchmark tradicional parecer corporativo. É justamente o contrário: pegar uma atividade normalmente cheia de números técnicos e dar a ela uma identidade própria.\n\n## Como funciona\n\nO resultado principal combina a quantidade máxima de vacas com a média de FPS. Essa pontuação é chamada de **MooScore**. Assim, o resultado tenta representar tanto a quantidade de elementos que o aparelho consegue processar quanto a fluidez da execução.\n\nO projeto também foi além de um teste individual: conta com duelos locais e salas online para dois jogadores ou equipes, além de perfis, XP, títulos e conquistas.\n\n## Mais do que um número\n\nO BenchMoo tem rankings e conquistas para dar um motivo extra para repetir os testes e comparar resultados. A intenção é que o desempenho vire uma brincadeira competitiva, não uma tabela fria de especificações.\n\nOutra parte importante é a compatibilidade entre plataformas. O projeto vem trabalhando com versões Android e Web, permitindo que dispositivos diferentes participem do mesmo ecossistema de testes e disputas.\n\n## Uma mudança de plataforma\n\nO BenchMoo teve uma origem em Python com PyQt5 e psutil, mas sua versão Web passou a ganhar espaço. A versão web também ajuda a aproximar a experiência de desktop da experiência Android.\n\n> Um benchmark com vacas continua sendo um benchmark. Só é bem menos provável que alguém espere isso.\n\nO BenchMoo é um dos projetos centrais da família Moo: uma ideia absurda na superfície, mas com um sistema real de medição, competição e progressão por trás."
+    },
+    {
+      "id": "mooscore",
+      "title": "MooScore: transformando desempenho em uma pontuação",
+      "date": "17/12/2026",
+      "tags": ["mooscore", "benchmoo", "benchmark"],
+      "excerpt": "A pontuação que dá nome aos resultados do BenchMoo e ajuda a comparar diferentes testes.",
+      "body": "# O que é o MooScore?\n\nO **MooScore** é o sistema de pontuação associado ao BenchMoo. O nome segue a lógica do projeto: se o benchmark mede o desempenho usando vacas, por que a pontuação teria um nome convencional?\n\nA fórmula usada no projeto combina dois valores: o pico de vacas alcançado e a média de FPS. Em termos simples:\n\n`MooScore = pico de vacas × FPS médio`\n\nIsso produz um número que reúne capacidade de processamento e fluidez em um único resultado.\n\n## Por que ter uma pontuação própria?\n\nPorque o BenchMoo não quer ser apenas uma animação que mostra um monte de vacas. A pontuação permite registrar resultados, montar rankings e comparar testes dentro da própria comunidade do projeto.\n\nO MooScore também ajuda a dar identidade aos resultados: em vez de falar apenas de FPS ou quantidade de elementos, os jogadores podem comparar seus MooScores.\n\n## Parte do ecossistema\n\nO MooScore não precisa ser entendido como um projeto sem relação com o BenchMoo. Ele é uma parte importante da experiência de benchmark e competição que o BenchMoo oferece.\n\nA graça está em pegar uma ideia propositalmente boba e dar a ela regras claras o bastante para funcionar de verdade."
+    },
+    {
+      "id": "startupcow",
+      "title": "StartupCow: uma das raízes da família Moo",
+      "date": "17/12/2026",
+      "tags": ["startupcow", "origens", "familia-moo"],
+      "excerpt": "Um projeto que acabou servindo de base para outros experimentos da família, incluindo o BenchMoo.",
+      "body": "# StartupCow e a origem de outros projetos\n\nO **StartupCow** é uma das raízes da família Moo. Mais do que ser apenas mais um repositório com um nome de vaca, ele acabou se tornando uma base para outros experimentos. O BenchMoo, por exemplo, veio de código da família StartupCow e seguiu seu próprio caminho.\n\nIsso faz parte de uma característica interessante desses projetos: eles não precisam nascer como produtos enormes e definitivos. Um experimento pode gerar outro, que pode ganhar uma identidade diferente e acabar virando um projeto independente.\n\n## Projetos que seguem caminhos próprios\n\nO BenchMoo é um exemplo dessa separação. Mesmo tendo uma origem ligada ao StartupCow, ele desenvolveu sua própria proposta: um benchmark com vacas, pontuação, duelos e rankings.\n\nO StartupCow também possui um derivado com temática de apocalipse das vacas, que segue uma direção própria e mostra como uma mesma base pode acabar dando origem a ideias bem diferentes.\n\n## Uma família, não um único programa\n\nA família Moo não é um aplicativo gigante dividido em módulos. São projetos com personalidades e objetivos próprios, unidos por uma preferência por ideias incomuns e pela vaca como elemento central.\n\nCentralizar esses projetos no TheMooProject é uma forma de deixar essa relação mais clara sem apagar a identidade individual de cada um."
+    },
+    {
+      "id": "cow-apocalypse",
+      "title": "Cow Apocalypse: quando a ideia das vacas vai longe demais",
+      "date": "17/12/2026",
+      "tags": ["startupcow", "cow-apocalypse", "experimentos"],
+      "excerpt": "Um derivado do StartupCow que leva a temática bovina para um cenário apocalíptico.",
+      "body": "# Cow Apocalypse\n\nNem todo projeto precisa seguir uma direção previsível. O **Cow Apocalypse** é um derivado do StartupCow que leva a temática das vacas para uma proposta apocalíptica.\n\nA existência desse derivado representa bem uma das coisas que tornam a família Moo interessante: uma ideia pode ser reaproveitada, modificada e levada para um contexto completamente diferente.\n\n## Um derivado com identidade própria\n\nApesar da ligação com o StartupCow, o Cow Apocalypse não precisa ser tratado como se fosse apenas uma atualização ou uma funcionalidade dele. É um caminho separado dentro desse conjunto de experimentos.\n\nA temática já diz bastante sobre o espírito do projeto: combinar elementos que normalmente não seriam colocados juntos e ver no que isso dá.\n\nEste post registra sua relação com a família Moo sem inventar detalhes de funcionamento ou características que ainda não foram documentadas aqui."
+    },
+    {
+      "id": "moopet",
+      "title": "MooPet: mais um membro da família Moo",
+      "date": "17/12/2026",
+      "tags": ["moopet", "familia-moo"],
+      "excerpt": "Um projeto do TheMooProject que carrega a identidade bovina da família.",
+      "body": "# MooPet\n\nO **MooPet** faz parte da família TheMooProject. Seu lugar dentro desse conjunto vem da identidade Moo: projetos com uma temática bovina própria, em vez de simplesmente usar uma vaca como decoração aleatória.\n\nA família não precisa ter um único formato. Um projeto pode ser um benchmark, outro pode seguir uma proposta completamente diferente e ainda assim compartilhar a mesma identidade.\n\n## Parte da família\n\nO MooPet é mantido como um projeto próprio dentro do TheMooProject. A ideia desta página é registrar sua existência e sua ligação com a família, sem atribuir funcionalidades ou promessas que não estejam documentadas.\n\nConforme o projeto ganhar novidades e decisões forem tomadas, este espaço pode receber notas de desenvolvimento mais específicas."
+    },
+    {
+      "id": "mootube",
+      "title": "MooTube: um projeto da família",
+      "date": "17/12/2026",
+      "tags": ["mootube", "familia-moo"],
+      "excerpt": "Registrando o MooTube no blog central da família TheMooProject.",
+      "body": "# MooTube\n\nO **MooTube** é outro nome que faz parte do conjunto de projetos da família Moo. Com a centralização no TheMooProject, a intenção é reunir esses projetos em um lugar comum, sem transformar todos eles em um único produto.\n\n## Um espaço para acompanhar o projeto\n\nPor enquanto, este post funciona como um registro do MooTube dentro da família. Não vou inventar uma descrição de recursos ou do funcionamento do projeto só para preencher uma página: é melhor documentar as coisas conforme elas realmente existem.\n\nQuando houver novidades, decisões ou mudanças relevantes, este post — ou outros posts sobre o MooTube — poderá receber essas informações."
+    },
+    {
       "id": "migrando-projetos",
-      "title": "Estou migrando meus projetos de vacas para o themooproject!",
+      "title": "Estou migrando meus projetos de vacas para o TheMooProject!",
       "date": "14/12/2026",
-      "tags": ["melhorias", "migracao"],
-      "excerpt": "migracao dos projetos de vacas pro themooproject",
-      "body": "Oi, eu sou o pixelcatBR, líder e criador do themooproject e recentemente eu venho migrando meus projetos do pixelcatBR para o themooproject, minha ideia é centralizar todos os projetos que poderiam ser moo.\n\n## quais projetos entraram\n\n- StartupCow\n\n- BenchMoo\n\n- MooScore\n\n## Quais não entraram\n\n- bunnyhub\n\n- onefile emulator\n\n- replay"
+      "tags": ["melhorias", "migracao", "familia-moo"],
+      "excerpt": "A ideia é reunir os projetos que realmente fazem parte da família Moo em uma identidade central.",
+      "body": "Oi! Eu sou o pixelcatBR e recentemente comecei a migrar meus projetos de vacas para o **TheMooProject**.\n\nA ideia é centralizar os projetos que compartilham a identidade da família Moo, em vez de deixar cada um espalhado em um lugar diferente. Isso não significa que tudo o que eu desenvolvo vai virar TheMooProject: o foco aqui é a família de projetos com temática bovina.\n\n## Quais projetos entram?\n\n- StartupCow e seus derivados, como o Cow Apocalypse\n- BenchMoo\n- MooScore\n- MooPet\n- MooTube\n\nCada projeto continua tendo sua própria proposta. O objetivo da organização é reunir a família, não fazer todos parecerem partes do mesmo programa.\n\n## E os outros projetos?\n\nProjetos como o **BunnyHub** não entram nessa migração. Ele pode fazer parte de outras coisas que eu desenvolvo, mas não é um projeto da família Moo nem tem a temática de vacas como elemento central.\n\nEssa separação é importante: o TheMooProject não é um guarda-chuva para absolutamente tudo que eu faço. É a casa dos projetos que compartilham essa identidade.\n\nAos poucos, quero deixar essa organização mais clara tanto nos repositórios quanto no site. 🐄"
     },
     {
       "id": "acabei-de-criar-o-blog",
       "title": "Acabei de criar o blog",
       "date": "14/12/2026",
       "tags": ["meta", "blog"],
-      "excerpt": "Primeiro post do blog do TheMooProject: por que ele existe e como funciona.",
-      "body": "# Acabei de criar o blog\n\nEste é o primeiro post do blog do **TheMooProject**. A ideia é simples: um lugar para publicar notas de desenvolvimento da família de projetos, sem complicação.\n\n## Como funciona\n\nO blog é um único arquivo HTML. Os posts ficam num bloco JSON, escritos em **Markdown**, e renderizados na hora por um mini parser em JavaScript — sem framework, sem build, sem dependências.\n\n- Um arquivo `blog.html`\n- Um bloco JSON com os posts\n- Um renderizador de Markdown em ~50 linhas\n\n## Por que assim\n\nPorque um dev blog não precisa de mais do que isso. Se um dia precisar, dá pra migrar. Até lá, roda em qualquer lugar — até offline.\n\n> Menos ferramenta, mais texto.\n\n## Próximos passos\n\n1. Publicar notas sobre cada projeto da família\n2. Documentar decisões de arquitetura\n3. Quem sabe, um feed RSS\n\n---\n\n*Escrito com 🐄 e café.*"
+      "excerpt": "O primeiro post do blog: um lugar simples para registrar novidades e decisões da família Moo.",
+      "body": "# Acabei de criar o blog\n\nEste é o primeiro post do blog do **TheMooProject**. A ideia é simples: ter um lugar para publicar notas de desenvolvimento da família de projetos, sem complicação.\n\n## Como funciona\n\nO blog é feito em um único arquivo HTML. Os posts ficam em um bloco JSON, escritos em Markdown, e são renderizados no navegador por um pequeno código JavaScript.\n\n- Um arquivo `blog.html`\n- Um bloco JSON com os posts\n- Um renderizador simples de Markdown\n- Sem framework, processo de build ou dependências externas\n\n## Por que assim?\n\nPorque um dev blog não precisa de uma infraestrutura enorme. Se um dia houver um motivo real para mudar, dá para mudar. Até lá, a ideia é manter tudo simples, fácil de editar e que funcione até offline.\n\n> Menos ferramenta, mais projetos — e algumas vacas no caminho.\n\n## O que vai aparecer por aqui?\n\nNotas sobre os projetos da família Moo, mudanças, experimentos, decisões de desenvolvimento e outras coisas que valham a pena registrar. Não precisa ser um anúncio formal toda vez que alguma coisa mudar.\n\nEste blog existe justamente para dar espaço a esses projetos e às ideias meio improváveis que fazem eles serem o que são. 🐄"
     }
   ]
 }
 </script>
 
 <script>
-(function(){
+(() => {
   "use strict";
 
-  const posts = JSON.parse(document.getElementById("posts-data").textContent).posts;
+  const dataElement = document.getElementById("posts-data");
+  const posts = JSON.parse(dataElement.textContent).posts;
+  const elements = {
+    listView: document.getElementById("list-view"),
+    postView: document.getElementById("post-view"),
+    posts: document.getElementById("posts"),
+    article: document.getElementById("article"),
+    postNav: document.getElementById("post-nav"),
+    tagList: document.getElementById("tag-list"),
+    postLinks: document.getElementById("post-links")
+  };
 
-  const escapeHtml = s => s
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  let activeTag = null;
+  let currentPostId = null;
+  const allTags = [...new Set(posts.flatMap(post => post.tags))].sort();
 
-  function inline(text){
-    const codes = [];
-    text = text.replace(/`([^`\n]+)`/g, (_, c) => {
-      codes.push(c);
-      return `\u0001${codes.length - 1}\u0001`;
+  function escapeHtml(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
+  }
+
+  function safeUrl(value) {
+    try {
+      const url = new URL(value, window.location.href);
+      return ["http:", "https:", "mailto:"].includes(url.protocol) ? url.href : "#";
+    } catch {
+      return "#";
+    }
+  }
+
+  function inlineMarkdown(source) {
+    const codeParts = [];
+    let text = escapeHtml(source);
+
+    text = text.replace(/`([^`\n]+)`/g, (_, code) => {
+      codeParts.push(code);
+      return `\u0001${codeParts.length - 1}\u0001`;
     });
-    text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g,
-      (_, alt, src) => `<img alt="${alt}" src="${src}">`);
-    text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,
-      (_, label, url) => `<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
+    text = text.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) =>
+      `<img alt="${alt}" src="${escapeHtml(safeUrl(src))}" loading="lazy">`);
+    text = text.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, label, href) =>
+      `<a href="${escapeHtml(safeUrl(href))}" target="_blank" rel="noopener noreferrer">${label}</a>`);
     text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     text = text.replace(/__([^_]+)__/g, "<strong>$1</strong>");
     text = text.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
     text = text.replace(/(^|[^_])_([^_\n]+)_/g, "$1<em>$2</em>");
-    text = text.replace(/\u0001(\d+)\u0001/g, (_, i) =>
-      `<code>${escapeHtml(codes[+i])}</code>`);
+    text = text.replace(/\u0001(\d+)\u0001/g, (_, index) =>
+      `<code>${codeParts[Number(index)]}</code>`);
     return text;
   }
 
-  function mdToHtml(md){
-    md = md.replace(/\r\n?/g, "\n");
-    const lines = md.split("\n");
-    const out = [];
-    let i = 0;
+  function markdownToHtml(markdown) {
+    const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
+    const output = [];
+    let index = 0;
 
-    while (i < lines.length){
-      const line = lines[i];
+    while (index < lines.length) {
+      const line = lines[index];
+      if (!line.trim()) { index++; continue; }
 
-      if (/^```/.test(line)){
-        const buf = [];
-        i++;
-        while (i < lines.length && !/^```/.test(lines[i])){
-          buf.push(lines[i]); i++;
-        }
-        i++;
-        out.push(`<pre><code>${escapeHtml(buf.join("\n"))}</code></pre>`);
+      if (/^```/.test(line)) {
+        const code = [];
+        index++;
+        while (index < lines.length && !/^```/.test(lines[index])) code.push(lines[index++]);
+        if (index < lines.length) index++;
+        output.push(`<pre><code>${escapeHtml(code.join("\n"))}</code></pre>`);
         continue;
       }
 
-      if (!line.trim()){ i++; continue; }
-
-      if (/^(-{3,}|\*{3,}|_{3,})$/.test(line.trim())){
-        out.push("<hr>"); i++; continue;
+      if (/^(-{3,}|\*{3,}|_{3,})$/.test(line.trim())) {
+        output.push("<hr>"); index++; continue;
       }
 
-      const h = line.match(/^(#{1,6})\s+(.*)$/);
-      if (h){
-        const lvl = h[1].length;
-        out.push(`<h${lvl}>${inline(escapeHtml(h[2]))}</h${lvl}>`);
-        i++; continue;
+      const heading = line.match(/^(#{1,6})\s+(.*)$/);
+      if (heading) {
+        const level = heading[1].length;
+        output.push(`<h${level}>${inlineMarkdown(heading[2])}</h${level}>`);
+        index++; continue;
       }
 
-      if (/^>\s?/.test(line)){
-        const buf = [];
-        while (i < lines.length && /^>\s?/.test(lines[i])){
-          buf.push(lines[i].replace(/^>\s?/, "")); i++;
+      if (/^>\s?/.test(line)) {
+        const quote = [];
+        while (index < lines.length && /^>\s?/.test(lines[index])) {
+          quote.push(lines[index++].replace(/^>\s?/, ""));
         }
-        out.push(`<blockquote>${inline(escapeHtml(buf.join(" ")))}</blockquote>`);
+        output.push(`<blockquote>${inlineMarkdown(quote.join(" "))}</blockquote>`);
         continue;
       }
 
-      if (/^[-*+]\s+/.test(line)){
+      if (/^[-*+]\s+/.test(line)) {
         const items = [];
-        while (i < lines.length && /^[-*+]\s+/.test(lines[i])){
-          items.push(inline(escapeHtml(lines[i].replace(/^[-*+]\s+/, "")))); i++;
+        while (index < lines.length && /^[-*+]\s+/.test(lines[index])) {
+          items.push(`<li>${inlineMarkdown(lines[index++].replace(/^[-*+]\s+/, ""))}</li>`);
         }
-        out.push("<ul>" + items.map(t => `<li>${t}</li>`).join("") + "</ul>");
+        output.push(`<ul>${items.join("")}</ul>`);
         continue;
       }
 
-      if (/^\d+\.\s+/.test(line)){
+      if (/^\d+\.\s+/.test(line)) {
         const items = [];
-        while (i < lines.length && /^\d+\.\s+/.test(lines[i])){
-          items.push(inline(escapeHtml(lines[i].replace(/^\d+\.\s+/, "")))); i++;
+        while (index < lines.length && /^\d+\.\s+/.test(lines[index])) {
+          items.push(`<li>${inlineMarkdown(lines[index++].replace(/^\d+\.\s+/, ""))}</li>`);
         }
-        out.push("<ol>" + items.map(t => `<li>${t}</li>`).join("") + "</ol>");
+        output.push(`<ol>${items.join("")}</ol>`);
         continue;
       }
 
-      const buf = [];
-      while (i < lines.length && lines[i].trim() &&
-             !/^(#{1,6}\s|```|>\s?|[-*+]\s+|\d+\.\s+|(-{3,}|\*{3,}|_{3,})$)/.test(lines[i])){
-        buf.push(lines[i]); i++;
+      const paragraph = [];
+      while (index < lines.length && lines[index].trim() &&
+        !/^(#{1,6}\s|```|>\s?|[-*+]\s+|\d+\.\s+|(-{3,}|\*{3,}|_{3,})$)/.test(lines[index])) {
+        paragraph.push(lines[index++]);
       }
-      out.push(`<p>${inline(escapeHtml(buf.join("\n"))).replace(/\n/g, "<br>")}</p>`);
+      output.push(`<p>${inlineMarkdown(paragraph.join("\n")).replace(/\n/g, "<br>")}</p>`);
     }
-    return out.join("\n");
+    return output.join("\n");
   }
 
-  const listView = document.getElementById("list-view");
-  const postView = document.getElementById("post-view");
-  const postsEl = document.getElementById("posts");
-  const articleEl = document.getElementById("article");
-  const postNavEl = document.getElementById("post-nav");
-  const tagListEl = document.getElementById("tag-list");
-  const postLinksEl = document.getElementById("post-links");
-
-  let activeTag = null;
-  let currentPostId = null;
-
-  const allTags = [...new Set(posts.flatMap(p => p.tags))].sort();
-
-  function filteredPosts(){
-    return activeTag ? posts.filter(p => p.tags.includes(activeTag)) : posts;
+  function filteredPosts() {
+    return activeTag ? posts.filter(post => post.tags.includes(activeTag)) : posts;
   }
 
-  function renderTags(){
-    tagListEl.innerHTML = allTags.map(tag => `
-      <span class="tag-btn ${activeTag === tag ? "active" : ""}"
-            onclick="setTag('${tag}')">#${escapeHtml(tag)}</span>
-    `).join("") + `
-      <span class="tag-btn ${activeTag === null ? "active" : ""}"
-            onclick="setTag(null)">todas</span>
-    `;
+  function renderTags() {
+    const buttons = allTags.map(tag => `
+      <button class="tag-btn ${activeTag === tag ? "active" : ""}" type="button"
+        data-tag="${escapeHtml(tag)}" aria-pressed="${activeTag === tag}">#${escapeHtml(tag)}</button>
+    `);
+    buttons.push(`<button class="tag-btn ${activeTag === null ? "active" : ""}" type="button"
+      data-tag="" aria-pressed="${activeTag === null}">todas</button>`);
+    elements.tagList.innerHTML = buttons.join("");
   }
 
-  function renderPostLinks(){
-    postLinksEl.innerHTML = filteredPosts().map(p => `
-      <div class="post-link ${currentPostId === p.id ? "active" : ""}"
-           onclick="openPost('${p.id}')">
-        ${escapeHtml(p.title)}
-        <span class="date">${escapeHtml(p.date)}</span>
-      </div>
+  function renderPostLinks() {
+    elements.postLinks.innerHTML = filteredPosts().map(post => `
+      <button class="post-link ${currentPostId === post.id ? "active" : ""}" type="button" data-post="${escapeHtml(post.id)}">
+        ${escapeHtml(post.title)}
+        <span class="date">${escapeHtml(post.date)}</span>
+      </button>
     `).join("");
   }
 
-  function renderList(){
+  function renderList() {
     const list = filteredPosts();
-    if (!list.length){
-      postsEl.innerHTML = `<p style="color:var(--muted)">Nenhum post com a tag #${escapeHtml(activeTag)}.</p>`;
+    if (!list.length) {
+      elements.posts.innerHTML = `<p class="empty">Nenhum post encontrado para essa tag.</p>`;
       return;
     }
-    postsEl.innerHTML = list.map(p => `
-      <div class="post-card" onclick="openPost('${p.id}')">
-        <h2>${escapeHtml(p.title)}</h2>
+    elements.posts.innerHTML = list.map(post => `
+      <button class="post-card" type="button" data-post="${escapeHtml(post.id)}">
+        <h2>${escapeHtml(post.title)}</h2>
         <div class="post-meta">
-          <span>${escapeHtml(p.date)}</span>
-          ${p.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}
+          <span>${escapeHtml(post.date)}</span>
+          ${post.tags.map(tag => `<span class="tag">#${escapeHtml(tag)}</span>`).join("")}
         </div>
-        <p class="post-excerpt">${escapeHtml(p.excerpt)}</p>
-      </div>
+        <p class="post-excerpt">${escapeHtml(post.excerpt)}</p>
+      </button>
     `).join("");
   }
 
-  function renderPostNav(){
+  function renderPostNav() {
     const list = filteredPosts();
-    const idx = list.findIndex(p => p.id === currentPostId);
-    const prev = idx > 0 ? list[idx - 1] : null;
-    const next = idx >= 0 && idx < list.length - 1 ? list[idx + 1] : null;
-    postNavEl.innerHTML = `
-      ${prev ? `<a onclick="openPost('${prev.id}')">
-        <span class="label">← anterior</span>
-        <span class="title">${escapeHtml(prev.title)}</span>
-      </a>` : "<span></span>"}
-      ${next ? `<a class="next" onclick="openPost('${next.id}')">
-        <span class="label">próximo →</span>
-        <span class="title">${escapeHtml(next.title)}</span>
-      </a>` : "<span></span>"}
+    const position = list.findIndex(post => post.id === currentPostId);
+    const previous = position > 0 ? list[position - 1] : null;
+    const next = position >= 0 && position < list.length - 1 ? list[position + 1] : null;
+    elements.postNav.innerHTML = `
+      ${previous ? `<button type="button" data-post="${escapeHtml(previous.id)}"><span class="label">← anterior</span><span class="title">${escapeHtml(previous.title)}</span></button>` : "<span></span>"}
+      ${next ? `<button class="next" type="button" data-post="${escapeHtml(next.id)}"><span class="label">próximo →</span><span class="title">${escapeHtml(next.title)}</span></button>` : "<span></span>"}
     `;
   }
 
-  window.openPost = function(id){
-    const p = posts.find(x => x.id === id);
-    if (!p) return;
+  function openPost(id) {
+    const post = posts.find(item => item.id === id);
+    if (!post) return;
     currentPostId = id;
 
-    let html;
-    try {
-      html = mdToHtml(p.body);
-    } catch (err){
-      console.error("Erro no Markdown:", err);
-      html = `<pre>${escapeHtml(p.body)}</pre>`;
+    let bodyHtml;
+    try { bodyHtml = markdownToHtml(post.body); }
+    catch (error) {
+      console.error("Erro ao renderizar Markdown:", error);
+      bodyHtml = `<pre>${escapeHtml(post.body)}</pre>`;
     }
 
-    articleEl.innerHTML = `
-      <h1>${escapeHtml(p.title)}</h1>
+    elements.article.innerHTML = `
+      <h1>${escapeHtml(post.title)}</h1>
       <div class="post-meta">
-        <span>${escapeHtml(p.date)}</span>
-        ${p.tags.map(t => `<span class="tag">#${escapeHtml(t)}</span>`).join("")}
+        <span>${escapeHtml(post.date)}</span>
+        ${post.tags.map(tag => `<span class="tag">#${escapeHtml(tag)}</span>`).join("")}
       </div>
-      <div class="content">${html}</div>
+      <div class="content">${bodyHtml}</div>
     `;
-
     renderPostNav();
     renderPostLinks();
-    listView.style.display = "none";
-    postView.style.display = "block";
+    elements.listView.style.display = "none";
+    elements.postView.style.display = "block";
+    history.replaceState(null, "", `#${encodeURIComponent(id)}`);
     window.scrollTo({ top: 0, behavior: "smooth" });
-    history.replaceState(null, "", "#" + id);
-  };
+  }
 
-  window.showList = function(){
+  function showList() {
     currentPostId = null;
-    postView.style.display = "none";
-    listView.style.display = "block";
+    elements.postView.style.display = "none";
+    elements.listView.style.display = "block";
     renderPostLinks();
+    history.replaceState(null, "", location.pathname + location.search);
     window.scrollTo({ top: 0, behavior: "smooth" });
-    history.replaceState(null, "", "#");
-  };
+  }
 
-  window.setTag = function(tag){
-    activeTag = (activeTag === tag) ? null : tag;
+  function setTag(tag) {
+    activeTag = activeTag === tag ? null : tag;
     currentPostId = null;
     renderTags();
     renderPostLinks();
     renderList();
-    postView.style.display = "none";
-    listView.style.display = "block";
+    elements.postView.style.display = "none";
+    elements.listView.style.display = "block";
+    history.replaceState(null, "", location.pathname + location.search);
     window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  }
+
+  document.addEventListener("click", event => {
+    const tagButton = event.target.closest("[data-tag]");
+    if (tagButton) {
+      const value = tagButton.dataset.tag || null;
+      setTag(value);
+      return;
+    }
+    const postButton = event.target.closest("[data-post]");
+    if (postButton) openPost(postButton.dataset.post);
+  });
+
+  // Mantém estas funções acessíveis para os botões do HTML e para uso no console.
+  window.openPost = openPost;
+  window.showList = showList;
 
   renderTags();
   renderPostLinks();
   renderList();
 
-  if (location.hash) openPost(location.hash.slice(1));
+  if (location.hash) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (posts.some(post => post.id === id)) openPost(id);
+  }
 })();
 </script>
 </body>
