@@ -265,7 +265,7 @@
     <nav>
       <a href="index.html" class="active">início</a>
       <a href="blog.html">blog</a>
-      <a href="https://github.com/pixelcatBR" target="_blank" rel="noopener">github</a>
+      <a href="https://github.com/themooproject" target="_blank" rel="noopener">github</a>
     </nav>
   </div>
 </header>
@@ -349,7 +349,7 @@
       "status": "completed",
       "tags": ["frontend", "yt-dlp", "vídeo"],
       "links": [
-        { "label": "github", "url": "https://github.com/pixelcatBR" }
+        { "label": "github", "url": "https://github.com/themooproject/mootube" }
       ]
     },
     {
@@ -360,7 +360,7 @@
       "status": "completed",
       "tags": ["desktop", "startup", "diversão"],
       "links": [
-        { "label": "github", "url": "https://github.com/pixelcatBR" }
+        { "label": "github", "url": "https://github.com/themooproject/startupcow" }
       ]
     },
     {
@@ -371,7 +371,7 @@
       "status": "development",
       "tags": ["benchmark", "desktop", "derivado"],
       "links": [
-        { "label": "github", "url": "https://github.com/pixelcatBR" }
+        { "label": "github", "url": "https://github.com/themooproject/benchmoo" }
       ]
     },
     {
@@ -382,7 +382,7 @@
       "status": "complete",
       "tags": ["desktop", "pet", "diversão"],
       "links": [
-        { "label": "github", "url": "https://github.com/pixelcatBR" }
+        { "label": "github", "url": "https://github.com/themooproject/moopet" }
       ]
     }
   ]
@@ -399,15 +399,47 @@
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+  // Reescreve qualquer URL do GitHub para a org correta,
+  // mesmo que algum link antigo (pixelcatBR) escape no JSON.
+  const GITHUB_ORG = "themooproject";
+  function resolveUrl(url){
+    const raw = String(url || "").trim();
+    if (!raw) return "";
+    try {
+      const u = new URL(raw);
+      const host = u.hostname.replace(/^www\./i, "").toLowerCase();
+      if (host === "github.com") {
+        const parts = u.pathname.split("/").filter(Boolean);
+        // /owner  -> /themooproject
+        // /owner/repo -> /themooproject/repo
+        // qualquer coisa além disso (issues, pulls, etc.) mantém o resto
+        if (parts.length === 0) {
+          return `https://github.com/${GITHUB_ORG}`;
+        }
+        if (parts.length === 1) {
+          return `https://github.com/${GITHUB_ORG}`;
+        }
+        const rest = parts.slice(2).join("/");
+        return `https://github.com/${GITHUB_ORG}/${parts[1]}${rest ? "/" + rest : ""}`;
+      }
+    } catch (_) { /* não é URL válida, devolve como veio */ }
+    return raw;
+  }
+
   const data = JSON.parse(document.getElementById("projects-data").textContent);
   const projects = data.projects || [];
   const grid = document.getElementById("projects-grid");
 
+  // Normaliza os status do JSON para os labels em PT-BR.
   const statusLabel = {
-    active:   "ativo",
-    beta:     "beta",
-    wip:      "em progresso",
-    archived: "arquivado"
+    active:      "ativo",
+    beta:        "beta",
+    wip:         "em progresso",
+    archived:    "arquivado",
+    completed:   "completo",
+    complete:    "completo",
+    development: "em desenvolvimento",
+    dev:         "em desenvolvimento"
   };
 
   if (!projects.length){
@@ -418,12 +450,16 @@
   }
 
   grid.innerHTML = projects.map(p => {
-    const status = statusLabel[p.status] || p.status || "";
+    const statusRaw = (p.status || "").toLowerCase();
+    const status = statusLabel[statusRaw] || p.status || "";
     const tags = (p.tags || []).map(t => `<span>#${escapeHtml(t)}</span>`).join("");
 
-    const validLinks = (p.links || []).filter(l => l && l.url && l.url.trim());
+    const validLinks = (p.links || [])
+      .map(l => ({ label: l && l.label, url: resolveUrl(l && l.url) }))
+      .filter(l => l.url);
+
     const links = validLinks.map(l =>
-      `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label)} ↗</a>`
+      `<a href="${escapeHtml(l.url)}" target="_blank" rel="noopener">${escapeHtml(l.label || "link")} ↗</a>`
     ).join("");
 
     return `
