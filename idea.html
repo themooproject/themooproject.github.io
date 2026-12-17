@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheMooProject — Caixa de Sugestões</title>
+<style>
+  :root{
+    --bg:#0d1117; --bg-soft:#161b22; --border:#30363d;
+    --text:#e6edf3; --muted:#8b949e; --accent:#58a6ff;
+    --accent-2:#7ee787; --code-bg:#161b22;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,sans-serif;
+    line-height:1.7;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  header{
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg,#161b22,#0d1117);
+    padding:1.25rem 1.5rem;
+    position:sticky;top:0;z-index:10;
+    backdrop-filter:blur(8px);
+  }
+  .header-inner{
+    max-width:1100px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  }
+  .logo{
+    display:flex;align-items:center;gap:.6rem;
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:1.25rem;font-weight:700;color:var(--text);
+    text-decoration:none;
+  }
+  .logo:hover{text-decoration:none}
+  .logo .cow{font-size:1.6rem}
+  .logo .brand{color:var(--accent-2)}
+  nav{display:flex;gap:1.25rem;font-size:.9rem;font-family:"SF Mono",Consolas,monospace}
+  nav a{color:var(--muted);transition:color .15s}
+  nav a:hover{color:var(--accent);text-decoration:none}
+  nav a.active{color:var(--accent)}
+
+  @media(max-width:600px){
+    nav{gap:.75rem;font-size:.8rem}
+    .logo{font-size:1.05rem}
+  }
+
+  .hero{
+    max-width:1100px;margin:0 auto;
+    padding:3rem 1.5rem 2rem;
+    text-align:center;
+  }
+  .hero .badge{
+    display:inline-block;
+    font-family:"SF Mono",Consolas,monospace;font-size:.75rem;
+    color:var(--accent-2);
+    background:rgba(126,231,135,.08);
+    border:1px solid rgba(126,231,135,.25);
+    border-radius:999px;padding:3px 12px;
+    margin-bottom:1.25rem;
+  }
+  .hero h1{
+    font-size:clamp(1.8rem,4.5vw,2.8rem);
+    line-height:1.1;margin:0 0 .75rem;
+    letter-spacing:-1px;
+  }
+  .hero h1 .highlight{color:var(--accent-2)}
+  .hero p.lead{
+    font-size:1rem;color:var(--muted);
+    max-width:600px;margin:0 auto;
+  }
+
+  section.block{
+    max-width:900px;margin:0 auto;
+    padding:1rem 1.5rem 3rem;
+  }
+
+  .card{
+    border:1px solid var(--border);
+    background:var(--bg-soft);
+    border-radius:12px;
+    padding:1.5rem;
+    box-shadow:0 8px 24px rgba(0,0,0,.25);
+  }
+
+  .field{margin-bottom:1.1rem}
+  .field label{
+    display:block;
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:.78rem;
+    color:var(--muted);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    margin-bottom:.35rem;
+  }
+  .field .hint{
+    font-size:.78rem;color:var(--muted);
+    margin-top:.3rem;
+    font-family:"SF Mono",Consolas,monospace;
+  }
+
+  input[type="text"],
+  input[type="url"],
+  textarea{
+    width:100%;
+    background:#0d1117;
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:.7rem .85rem;
+    font-family:"Segoe UI",system-ui,sans-serif;
+    font-size:.95rem;
+    outline:none;
+    transition:border-color .15s, box-shadow .15s;
+  }
+  input:focus, textarea:focus{
+    border-color:var(--accent);
+    box-shadow:0 0 0 3px rgba(88,166,255,.15);
+  }
+  textarea{
+    min-height:140px;
+    resize:vertical;
+    line-height:1.6;
+  }
+
+  .tags-wrap{
+    display:flex;flex-wrap:wrap;gap:.4rem;
+    margin-top:.5rem;
+    min-height:1.5rem;
+  }
+  .tag{
+    display:inline-flex;align-items:center;gap:.35rem;
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:.72rem;
+    color:var(--accent-2);
+    background:rgba(126,231,135,.08);
+    border:1px solid rgba(126,231,135,.25);
+    border-radius:999px;padding:2px 9px;
+  }
+  .tag button{
+    background:none;border:none;color:inherit;
+    cursor:pointer;font-size:.8rem;line-height:1;
+    padding:0;opacity:.7;
+  }
+  .tag button:hover{opacity:1}
+
+  .actions{
+    display:flex;gap:.75rem;flex-wrap:wrap;
+    align-items:center;
+    margin-top:1.25rem;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:.5rem;
+    padding:.7rem 1.3rem;border-radius:8px;
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:.9rem;font-weight:600;
+    transition:all .15s;cursor:pointer;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent-2);color:#0d1117}
+  .btn-primary:hover{background:#9af0a8;transform:translateY(-1px)}
+  .btn-primary:disabled{
+    opacity:.5;cursor:not-allowed;transform:none;
+    background:var(--accent-2);
+  }
+  .btn-secondary{background:transparent;color:var(--text);border-color:var(--border)}
+  .btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
+
+  .status-msg{
+    margin-top:1rem;
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:.82rem;
+    padding:.65rem .85rem;
+    border-radius:8px;
+    display:none;
+  }
+  .status-msg.ok{
+    display:block;
+    color:var(--accent-2);
+    background:rgba(126,231,135,.08);
+    border:1px solid rgba(126,231,135,.25);
+  }
+  .status-msg.err{
+    display:block;
+    color:#ff7b72;
+    background:rgba(255,123,114,.08);
+    border:1px solid rgba(255,123,114,.3);
+  }
+
+  .saved-list{
+    margin-top:2.5rem;
+  }
+  .saved-list h2{
+    font-size:1.1rem;
+    font-family:"SF Mono",Consolas,monospace;
+    margin:0 0 .75rem;
+  }
+  .saved-list h2 .num{color:var(--accent)}
+  .saved-item{
+    border:1px solid var(--border);
+    background:var(--bg-soft);
+    border-radius:10px;
+    padding:1rem 1.1rem;
+    margin-bottom:.75rem;
+  }
+  .saved-item h3{
+    margin:0 0 .35rem;
+    font-size:1rem;
+    font-family:"SF Mono",Consolas,monospace;
+  }
+  .saved-item p{
+    margin:0 0 .6rem;
+    color:var(--muted);
+    font-size:.9rem;
+    white-space:pre-wrap;
+  }
+  .saved-item .meta{
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:.7rem;
+    color:var(--muted);
+  }
+  .empty{
+    text-align:center;padding:1.5rem;
+    color:var(--muted);
+    font-family:"SF Mono",Consolas,monospace;font-size:.82rem;
+    border:1px dashed var(--border);border-radius:10px;
+  }
+
+  footer{
+    border-top:1px solid var(--border);
+    text-align:center;padding:2rem 1rem;
+    color:var(--muted);
+    font-family:"SF Mono",Consolas,monospace;
+    font-size:.8rem;
+  }
+  footer .cow{font-size:1.1rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <span class="cow">🐄</span>
+      <span>The<span class="brand">Moo</span>Project</span>
+    </a>
+    <nav>
+      <a href="index.html">início</a>
+      <a href="blog.html">blog</a>
+      <a href="#" class="active">sugestões</a>
+      <a href="https://github.com/themooproject" target="_blank" rel="noopener">github</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <span class="badge">caixa de sugestões</span>
+    <h1>Mande a sua <span class="highlight">ideia</span>.</h1>
+    <p class="lead">
+      Tem uma ideia de projeto, um bug ou uma melhoria? Escreve aí embaixo.
+      A sugestão vai direto para o npoint do TheMooProject.
+    </p>
+  </section>
+
+  <section class="block">
+    <form class="card" id="suggestion-form" novalidate>
+      <div class="field">
+        <label for="title">Título</label>
+        <input type="text" id="title" name="title" maxlength="120"
+               placeholder="Ex.: MooChat — um chat com vacas" required>
+      </div>
+
+      <div class="field">
+        <label for="tags-input">Tags</label>
+        <input type="text" id="tags-input" name="tags"
+               placeholder="Digite uma tag e aperte Enter ou vírgula">
+        <div class="tags-wrap" id="tags-wrap" aria-live="polite"></div>
+        <div class="hint">Use Enter ou vírgula para adicionar. Clique no × para remover.</div>
+      </div>
+
+      <div class="field">
+        <label for="text">Texto</label>
+        <textarea id="text" name="text"
+                  placeholder="Descreva a sugestão com o máximo de detalhes que quiser..."
+                  required></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="submit-btn">
+          🐄 Enviar sugestão
+        </button>
+        <button type="button" class="btn btn-secondary" id="clear-btn">
+          Limpar
+        </button>
+      </div>
+
+      <div class="status-msg" id="status-msg" role="status"></div>
+    </form>
+
+    <div class="saved-list" id="saved-list">
+      <h2><span class="num">01</span> · Enviadas nesta sessão</h2>
+      <div id="saved-items">
+        <div class="empty">Nenhuma sugestão enviada ainda.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span class="cow">🐄</span> TheMooProject — feito com HTML puro
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  // ⚠️ Troque pelo ID do seu bin no npoint.
+  // Ex.: const NPOINT_URL = "https://api.npoint.io/abc123def456";
+  const NPOINT_URL = "https://api.npoint.io/9be7f572e503973fb1db";
+
+  const form       = document.getElementById("suggestion-form");
+  const titleEl    = document.getElementById("title");
+  const tagsInput  = document.getElementById("tags-input");
+  const tagsWrap   = document.getElementById("tags-wrap");
+  const textEl     = document.getElementById("text");
+  const submitBtn  = document.getElementById("submit-btn");
+  const clearBtn   = document.getElementById("clear-btn");
+  const statusMsg  = document.getElementById("status-msg");
+  const savedItems = document.getElementById("saved-items");
+
+  /** @type {string[]} */
+  let tags = [];
+
+  const escapeHtml = s => String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+  function renderTags(){
+    tagsWrap.innerHTML = tags.map((t, i) => `
+      <span class="tag">
+        #${escapeHtml(t)}
+        <button type="button" aria-label="Remover tag ${escapeHtml(t)}" data-index="${i}">×</button>
+      </span>
+    `).join("");
+  }
+
+  function addTagsFromString(raw){
+    const parts = String(raw)
+      .split(/[,\n]/)
+      .map(s => s.trim().replace(/^#+/, ""))
+      .filter(Boolean);
+    for (const p of parts){
+      if (!tags.includes(p)) tags.push(p);
+    }
+    renderTags();
+  }
+
+  tagsInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === ","){
+      e.preventDefault();
+      addTagsFromString(tagsInput.value);
+      tagsInput.value = "";
+    } else if (e.key === "Backspace" && tagsInput.value === "" && tags.length){
+      tags.pop();
+      renderTags();
+    }
+  });
+
+  tagsInput.addEventListener("blur", () => {
+    if (tagsInput.value.trim()){
+      addTagsFromString(tagsInput.value);
+      tagsInput.value = "";
+    }
+  });
+
+  tagsWrap.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-index]");
+    if (!btn) return;
+    const idx = Number(btn.dataset.index);
+    if (Number.isInteger(idx) && idx >= 0 && idx < tags.length){
+      tags.splice(idx, 1);
+      renderTags();
+    }
+  });
+
+  function showStatus(message, kind){
+    statusMsg.textContent = message;
+    statusMsg.className = "status-msg " + kind;
+  }
+
+  function clearStatus(){
+    statusMsg.textContent = "";
+    statusMsg.className = "status-msg";
+  }
+
+  function renderSaved(list){
+    if (!list.length){
+      savedItems.innerHTML = `<div class="empty">Nenhuma sugestão enviada ainda.</div>`;
+      return;
+    }
+    savedItems.innerHTML = list.map(item => `
+      <div class="saved-item">
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.text)}</p>
+        <div class="meta">
+          ${(item.tags || []).map(t => "#" + escapeHtml(t)).join(" ") || "sem tags"}
+          · ${escapeHtml(item.sentAt || "")}
+        </div>
+      </div>
+    `).join("");
+  }
+
+  const saved = [];
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    clearStatus();
+
+    // Garante que tags pendentes no input sejam capturadas.
+    if (tagsInput.value.trim()){
+      addTagsFromString(tagsInput.value);
+      tagsInput.value = "";
+    }
+
+    const title = titleEl.value.trim();
+    const text  = textEl.value.trim();
+
+    if (!title){
+      showStatus("⚠️ O título é obrigatório.", "err");
+      titleEl.focus();
+      return;
+    }
+    if (!text){
+      showStatus("⚠️ O texto é obrigatório.", "err");
+      textEl.focus();
+      return;
+    }
+
+    const payload = {
+      title,
+      tags: tags.slice(),
+      text,
+      sentAt: new Date().toISOString()
+    };
+
+    submitBtn.disabled = true;
+    const originalLabel = submitBtn.textContent;
+    submitBtn.textContent = "Enviando...";
+
+    try {
+      const res = await fetch(NPOINT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      if (!res.ok){
+        throw new Error("HTTP " + res.status);
+      }
+
+      // Sucesso: guarda localmente só para feedback visual.
+      saved.unshift(payload);
+      renderSaved(saved);
+
+      form.reset();
+      tags = [];
+      renderTags();
+
+      showStatus("✅ Sugestão enviada com sucesso. Obrigado!", "ok");
+    } catch (err){
+      console.error(err);
+      showStatus(
+        "❌ Não foi possível enviar (" + err.message + "). " +
+        "Verifique o ID do bin no npoint e tente novamente.",
+        "err"
+      );
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalLabel;
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    form.reset();
+    tags = [];
+    renderTags();
+    clearStatus();
+    titleEl.focus();
+  });
+
+  renderTags();
+})();
+</script>
+</body>
+</html>
