@@ -304,9 +304,9 @@
     </form>
 
     <div class="saved-list" id="saved-list">
-      <h2><span class="num">01</span> · Enviadas nesta sessão</h2>
+      <h2><span class="num">01</span> · Sugestões salvas no npoint</h2>
       <div id="saved-items">
-        <div class="empty">Nenhuma sugestão enviada ainda.</div>
+        <div class="empty">Carregando sugestões...</div>
       </div>
     </div>
   </section>
@@ -403,28 +403,47 @@
 
   function renderSaved(list){
     if (!list.length){
-      savedItems.innerHTML = `<div class="empty">Nenhuma sugestão enviada ainda.</div>`;
+      savedItems.innerHTML = `<div class="empty">Nenhuma sugestão salva ainda.</div>`;
       return;
     }
-    savedItems.innerHTML = list.map(item => `
+    savedItems.innerHTML = list.slice().reverse().map(item => `
       <div class="saved-item">
-        <h3>${escapeHtml(item.title)}</h3>
-        <p>${escapeHtml(item.text)}</p>
+        <h3>${escapeHtml(item.title || "(sem título)")}</h3>
+        <p>${escapeHtml(item.text || "")}</p>
         <div class="meta">
           ${(item.tags || []).map(t => "#" + escapeHtml(t)).join(" ") || "sem tags"}
-          · ${escapeHtml(item.sentAt || "")}
+          ${item.sentAt ? " · " + escapeHtml(item.sentAt) : ""}
         </div>
       </div>
     `).join("");
   }
 
-  const saved = [];
+  // O bin pode estar como array puro [ ... ] ou como { suggestions: [ ... ] }.
+  // Esta função normaliza para array de sugestões.
+  function extractSuggestions(data){
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data.suggestions)) return data.suggestions;
+    return [];
+  }
+
+  async function loadSuggestions(){
+    try {
+      const res = await fetch(NPOINT_URL, { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const data = await res.json();
+      renderSaved(extractSuggestions(data));
+    } catch (err){
+      console.error(err);
+      savedItems.innerHTML = `<div class="empty">
+        Não foi possível carregar as sugestões (${escapeHtml(err.message)}).
+      </div>`;
+    }
+  }
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearStatus();
 
-    // Garante que tags pendentes no input sejam capturadas.
     if (tagsInput.value.trim()){
       addTagsFromString(tagsInput.value);
       tagsInput.value = "";
@@ -456,29 +475,38 @@
     submitBtn.textContent = "Enviando...";
 
     try {
-      const res = await fetch(NPOINT_URL, {
+      // 1) Lê o que já está salvo no bin.
+      const getRes = await fetch(NPOINT_URL, { cache: "no-store" });
+      if (!getRes.ok) throw new Error("GET HTTP " + getRes.status);
+      const current = await getRes.json();
+      const list = extractSuggestions(current);
+
+      // 2) Adiciona a nova sugestão e regrava o bin inteiro.
+      list.push(payload);
+
+      // Mantém o formato original do bin: se era array, regrava array;
+      // se era { suggestions: [...] }, regrava no mesmo campo.
+      const toSave = Array.isArray(current) ? list : { suggestions: list };
+
+      const postRes = await fetch(NPOINT_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(toSave)
       });
-
-      if (!res.ok){
-        throw new Error("HTTP " + res.status);
-      }
-
-      // Sucesso: guarda localmente só para feedback visual.
-      saved.unshift(payload);
-      renderSaved(saved);
+      if (!postRes.ok) throw new Error("POST HTTP " + postRes.status);
 
       form.reset();
       tags = [];
       renderTags();
 
-      showStatus("✅ Sugestão enviada com sucesso. Obrigado!", "ok");
+      // 3) Recarrega do bin para mostrar o estado real persistido.
+      await loadSuggestions();
+
+      showStatus("✅ Sugestão salva no npoint. Obrigado!", "ok");
     } catch (err){
       console.error(err);
       showStatus(
-        "❌ Não foi possível enviar (" + err.message + "). " +
+        "❌ Não foi possível salvar (" + err.message + "). " +
         "Verifique o ID do bin no npoint e tente novamente.",
         "err"
       );
@@ -497,6 +525,7 @@
   });
 
   renderTags();
+  loadSuggestions();
 })();
 </script>
 </body>
